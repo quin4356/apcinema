@@ -1,22 +1,21 @@
-# Getting Started
+# APCinema
 
-Welcome to your new CAP project.
+Cinema management suite built with SAP CAP (Node.js) and SAPUI5.
+Project for the course ERP Applications, AP Hogeschool 2026-2027.
 
-It contains these folders and files, following our recommended project layout:
+## Installation
 
-File or Folder | Purpose
----------|----------
-`app/` | content for UI frontends goes here
-`db/` | your domain models and data go here
-`srv/` | your service models and code go here
-`readme.md` | this getting started guide
+```
+npm install
+cds watch
+```
 
-## Next Steps
+Open <http://localhost:4004> in your browser.
 
-- Open a new terminal and run `cds watch`
-- (in VS Code simply choose _**Terminal** > Run Task > cds watch_)
-- Start with your domain model, in a CDS file in `db/`
+## Project structure
 
-## Learn More
-
-Learn more at <https://cap.cloud.sap>.
+| Folder | Purpose |
+|--------|---------|
+| `app/` | SAPUI5 apps |
+| `db/`  | Domain model and seed data |
+| `srv/` | Services and handlers |
