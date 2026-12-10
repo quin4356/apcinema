@@ -1,0 +1,5 @@
+code,name,descr,price,currency_code
+STANDARD,Standard,Regular ticket,12.50,EUR
+STUDENT,Student,Ticket with a valid student card,9.50,EUR
+CHILD,Child,Ticket for children under 12,8.00,EUR
+SENIOR,Senior,Ticket for visitors aged 65 and over,10.00,EUR
