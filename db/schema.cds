@@ -50,6 +50,7 @@ entity Customers : cuid, managed {
     lastName  : String(80)  @mandatory;
     email     : String(255);
     reviews   : Association to many Reviews on reviews.customer = $self;
+    orders    : Association to many Orders on orders.customer = $self;
 }
 
 entity Movies : cuid, managed {
@@ -69,6 +70,7 @@ entity Screenings : cuid, managed {
     hall    : Association to Halls @mandatory  @assert.target;
     startAt : DateTime @mandatory;
     endAt   : DateTime @readonly;
+    orders  : Association to many Orders on orders.screening = $self;
 }
 
 entity Reviews : cuid, managed {
@@ -76,4 +78,22 @@ entity Reviews : cuid, managed {
     customer : Association to Customers @mandatory  @assert.target;
     rating   : Integer @mandatory  @assert.range: [1, 5];
     comment  : String(1000);
+}
+
+entity Orders : cuid, managed {
+    orderDate : DateTime @cds.on.insert: $now  @readonly;
+    customer  : Association to Customers  @mandatory  @assert.target;
+    screening : Association to Screenings @mandatory  @assert.target;
+    status    : Association to OrderStatus default 'OPEN'  @readonly;
+    total     : Decimal(9, 2) @readonly;
+    currency  : Currency;
+    items     : Composition of many OrderItems on items.order = $self;
+}
+
+entity OrderItems : cuid {
+    order      : Association to Orders;
+    ticketType : Association to TicketTypes @assert.target;
+    product    : Association to Products    @assert.target;
+    quantity   : Integer @mandatory  @assert.range: [1, 500];
+    unitPrice  : Decimal(9, 2) @readonly;
 }
