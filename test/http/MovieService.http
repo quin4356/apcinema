@@ -377,3 +377,16 @@ Authorization: Basic {{username}}:{{password}}
     { "hall_ID": "a3b5a9ff-039e-4bbc-8eb3-d74672083bde", "startAt": "2026-12-25T20:00:00Z" }
   ]
 }
+
+
+### Delete movie with orders (Starlight Run) -> 409
+DELETE {{server}}/movies/Movies(123860aa-cd0d-4719-8752-b46f3ec43df8)
+Authorization: Basic {{username}}:{{password}}
+
+### Delete screening with orders -> 409
+DELETE {{server}}/movies/Screenings(708528ba-c196-4113-8b35-7a3970ee69de)
+Authorization: Basic {{username}}:{{password}}
+
+### Delete screening without orders -> 204
+DELETE {{server}}/movies/Screenings(63aa680f-4512-432d-ab5c-6c5132922038)
+Authorization: Basic {{username}}:{{password}}
