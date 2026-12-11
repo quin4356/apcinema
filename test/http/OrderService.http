@@ -248,3 +248,44 @@ Authorization: Basic {{username}}:{{password}}
     { "ticketType_code": "STANDARD", "quantity": 2 }
   ]
 }
+
+
+### Item with ticket type AND product -> 400
+POST {{server}}/orders/Orders
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "customer_ID": "4f571087-2f78-4244-962c-c0612afd0ea8",
+  "screening_ID": "0d3bf207-7565-4169-b485-ad5092c729ad",
+  "items": [
+    { "ticketType_code": "STANDARD", "product_ID": "25e09253-332b-4ef8-a934-b7e6bc9b9649", "quantity": 1 }
+  ]
+}
+
+### Item with quantity 0 -> 400 (ASSERT_RANGE)
+POST {{server}}/orders/Orders
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "customer_ID": "4f571087-2f78-4244-962c-c0612afd0ea8",
+  "screening_ID": "0d3bf207-7565-4169-b485-ad5092c729ad",
+  "items": [
+    { "ticketType_code": "STANDARD", "quantity": 0 }
+  ]
+}
+
+### Ticket line + snack line -> 201
+POST {{server}}/orders/Orders
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "customer_ID": "4f571087-2f78-4244-962c-c0612afd0ea8",
+  "screening_ID": "0d3bf207-7565-4169-b485-ad5092c729ad",
+  "items": [
+    { "ticketType_code": "STANDARD", "quantity": 1 },
+    { "product_ID": "25e09253-332b-4ef8-a934-b7e6bc9b9649", "quantity": 2 }
+  ]
+}
