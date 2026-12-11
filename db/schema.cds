@@ -71,6 +71,7 @@ entity Screenings : cuid, managed {
     startAt : DateTime @mandatory;
     endAt   : DateTime @readonly;
     orders  : Association to many Orders on orders.screening = $self;
+    seats   : Association to ScreeningSeats on seats.ID = $self.ID;
 }
 
 entity Reviews : cuid, managed {
@@ -97,3 +98,22 @@ entity OrderItems : cuid {
     quantity   : Integer @mandatory  @assert.range: [1, 500];
     unitPrice  : Decimal(9, 2) @readonly;
 }
+
+
+entity ScreeningSeats as
+    select from Screenings
+    left join Orders
+        on  Orders.screening.ID = Screenings.ID
+        and Orders.status.code  <> 'CANCELLED'
+    left join OrderItems
+        on  OrderItems.order.ID = Orders.ID
+        and OrderItems.ticketType.code is not null
+    {
+        key Screenings.ID,
+            Screenings.hall.capacity                                   as capacity    : Integer,
+            coalesce(sum(OrderItems.quantity), 0)                      as soldTickets : Integer,
+            Screenings.hall.capacity - coalesce(sum(OrderItems.quantity), 0) as freeSeats   : Integer
+    }
+    group by
+        Screenings.ID,
+        Screenings.hall.capacity;

@@ -1,0 +1,417 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### Movies
+# @name Movies_GET
+GET {{server}}/movies/Movies
+Authorization: Basic {{username}}:{{password}}
+
+
+### Movies
+# @name Movies_POST
+POST {{server}}/movies/Movies
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "28255931-9fdc-4c68-84b0-67c4e00a5e13",
+  "title": "title-28255931",
+  "genre": {
+    "code": "Genres-13796249"
+  },
+  "language": {
+    "code": "88341"
+  },
+  "country": {
+    "code": "827"
+  },
+  "duration": 80,
+  "ageRating": {
+    "code": "gs-9178064"
+  },
+  "synopsis": "synopsis-28255931",
+  "screenings": [
+    {
+      "ID": "63025305-db56-47e7-ace7-0f63faab07f7",
+      "hall": {
+        "ID": "3207352e-648a-4cbe-8bf1-f0abec1ab9f7"
+      },
+      "startAt": "2006-04-10T00:00:00.000Z",
+      "endAt": "2016-10-14T00:00:00.000Z",
+      "createdAt": "2022-06-01T00:00:00.000Z",
+      "createdBy": "createdBy.3r32a@example.com",
+      "modifiedAt": "2001-01-31T00:00:00.000Z",
+      "modifiedBy": "modifiedBy.3r32a@example.com"
+    },
+    {
+      "ID": "63025313-7952-4099-b465-5c18bf5412a5",
+      "hall": {
+        "ID": "14407534-d944-4162-9e3c-120a18174c6e"
+      },
+      "startAt": "2008-11-03T00:00:00.000Z",
+      "endAt": "2008-07-11T00:00:00.000Z",
+      "createdAt": "2008-10-30T00:00:00.000Z",
+      "createdBy": "createdBy.3r32b@example.net",
+      "modifiedAt": "2005-02-28T00:00:00.000Z",
+      "modifiedBy": "modifiedBy.3r32b@example.org"
+    }
+  ],
+  "reviews": [
+    {
+      "ID": "901909cd-c5f8-41f2-af12-33e01945497d",
+      "customer": {
+        "ID": "16951054-a2b7-4083-8fbc-162d100aa184"
+      },
+      "rating": 4,
+      "comment": "comment-901909",
+      "createdAt": "2009-11-05T00:00:00.000Z",
+      "createdBy": "createdBy.jbx1@example.org",
+      "modifiedAt": "2011-03-15T00:00:00.000Z",
+      "modifiedBy": "modifiedBy.jbx1@example.org"
+    },
+    {
+      "ID": "9019101b-052c-4432-9b40-3003b598ea59",
+      "customer": {
+        "ID": "21848785-440a-43db-9a18-cb165cca7a86"
+      },
+      "rating": 4,
+      "comment": "comment-901910",
+      "createdAt": "2017-11-24T00:00:00.000Z",
+      "createdBy": "createdBy.jbx2@example.net",
+      "modifiedAt": "2020-06-05T00:00:00.000Z",
+      "modifiedBy": "modifiedBy.jbx2@example.net"
+    }
+  ]
+}
+
+
+### Movies
+# @name Movies_PATCH
+PATCH {{server}}/movies/Movies/28255931-9fdc-4c68-84b0-67c4e00a5e13
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "28255931-9fdc-4c68-84b0-67c4e00a5e13",
+  "title": "title-28255931",
+  "genre": {
+    "code": "Genres-13796249"
+  },
+  "language": {
+    "code": "88341"
+  },
+  "country": {
+    "code": "827"
+  },
+  "duration": 80,
+  "ageRating": {
+    "code": "gs-9178064"
+  },
+  "synopsis": "synopsis-28255931",
+  "screenings": [
+    {
+      "ID": "63025305-db56-47e7-ace7-0f63faab07f7",
+      "hall": {
+        "ID": "3207352e-648a-4cbe-8bf1-f0abec1ab9f7"
+      },
+      "startAt": "2006-04-10T00:00:00.000Z",
+      "endAt": "2016-10-14T00:00:00.000Z",
+      "createdAt": "2022-06-01T00:00:00.000Z",
+      "createdBy": "createdBy.3r32a@example.com",
+      "modifiedAt": "2001-01-31T00:00:00.000Z",
+      "modifiedBy": "modifiedBy.3r32a@example.com"
+    },
+    {
+      "ID": "63025313-7952-4099-b465-5c18bf5412a5",
+      "hall": {
+        "ID": "14407534-d944-4162-9e3c-120a18174c6e"
+      },
+      "startAt": "2008-11-03T00:00:00.000Z",
+      "endAt": "2008-07-11T00:00:00.000Z",
+      "createdAt": "2008-10-30T00:00:00.000Z",
+      "createdBy": "createdBy.3r32b@example.net",
+      "modifiedAt": "2005-02-28T00:00:00.000Z",
+      "modifiedBy": "modifiedBy.3r32b@example.org"
+    }
+  ],
+  "reviews": [
+    {
+      "ID": "901909cd-c5f8-41f2-af12-33e01945497d",
+      "customer": {
+        "ID": "16951054-a2b7-4083-8fbc-162d100aa184"
+      },
+      "rating": 4,
+      "comment": "comment-901909",
+      "createdAt": "2009-11-05T00:00:00.000Z",
+      "createdBy": "createdBy.jbx1@example.org",
+      "modifiedAt": "2011-03-15T00:00:00.000Z",
+      "modifiedBy": "modifiedBy.jbx1@example.org"
+    },
+    {
+      "ID": "9019101b-052c-4432-9b40-3003b598ea59",
+      "customer": {
+        "ID": "21848785-440a-43db-9a18-cb165cca7a86"
+      },
+      "rating": 4,
+      "comment": "comment-901910",
+      "createdAt": "2017-11-24T00:00:00.000Z",
+      "createdBy": "createdBy.jbx2@example.net",
+      "modifiedAt": "2020-06-05T00:00:00.000Z",
+      "modifiedBy": "modifiedBy.jbx2@example.net"
+    }
+  ]
+}
+
+
+### Movies
+# @name Movies_DELETE
+DELETE {{server}}/movies/Movies/28255931-9fdc-4c68-84b0-67c4e00a5e13
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### Genres
+# @name Genres_GET
+GET {{server}}/movies/Genres
+Authorization: Basic {{username}}:{{password}}
+
+
+### Languages
+# @name Languages_GET
+GET {{server}}/movies/Languages
+Authorization: Basic {{username}}:{{password}}
+
+
+### Countries
+# @name Countries_GET
+GET {{server}}/movies/Countries
+Authorization: Basic {{username}}:{{password}}
+
+
+### AgeRatings
+# @name AgeRatings_GET
+GET {{server}}/movies/AgeRatings
+Authorization: Basic {{username}}:{{password}}
+
+
+### Screenings
+# @name Screenings_GET
+GET {{server}}/movies/Screenings
+Authorization: Basic {{username}}:{{password}}
+
+
+### Screenings
+# @name Screenings_POST
+POST {{server}}/movies/Screenings
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "63025305-db56-47e7-ace7-0f63faab07f7",
+  "hall": {
+    "ID": "3207352e-648a-4cbe-8bf1-f0abec1ab9f7"
+  },
+  "startAt": "2006-04-10T00:00:00.000Z"
+}
+
+
+### Screenings
+# @name Screenings_PATCH
+PATCH {{server}}/movies/Screenings/63025305-db56-47e7-ace7-0f63faab07f7
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "63025305-db56-47e7-ace7-0f63faab07f7",
+  "hall": {
+    "ID": "3207352e-648a-4cbe-8bf1-f0abec1ab9f7"
+  },
+  "startAt": "2006-04-10T00:00:00.000Z"
+}
+
+
+### Screenings
+# @name Screenings_DELETE
+DELETE {{server}}/movies/Screenings/63025305-db56-47e7-ace7-0f63faab07f7
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### Halls
+# @name Halls_GET
+GET {{server}}/movies/Halls
+Authorization: Basic {{username}}:{{password}}
+
+
+### Reviews
+# @name Reviews_GET
+GET {{server}}/movies/Reviews
+Authorization: Basic {{username}}:{{password}}
+
+
+### Reviews
+# @name Reviews_POST
+POST {{server}}/movies/Reviews
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "901909cd-c5f8-41f2-af12-33e01945497d",
+  "customer": {
+    "ID": "16951054-a2b7-4083-8fbc-162d100aa184"
+  },
+  "rating": 4,
+  "comment": "comment-901909"
+}
+
+
+### Reviews
+# @name Reviews_PATCH
+PATCH {{server}}/movies/Reviews/901909cd-c5f8-41f2-af12-33e01945497d
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "901909cd-c5f8-41f2-af12-33e01945497d",
+  "customer": {
+    "ID": "16951054-a2b7-4083-8fbc-162d100aa184"
+  },
+  "rating": 4,
+  "comment": "comment-901909"
+}
+
+
+### Reviews
+# @name Reviews_DELETE
+DELETE {{server}}/movies/Reviews/901909cd-c5f8-41f2-af12-33e01945497d
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### Customers
+# @name Customers_GET
+GET {{server}}/movies/Customers
+Authorization: Basic {{username}}:{{password}}
+
+
+
+### Movie without screening -> 400
+POST {{server}}/movies/Movies
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "title": "No Screening Movie",
+  "genre_code": "DRAMA",
+  "language_code": "EN",
+  "duration": 100,
+  "ageRating_code": "12"
+}
+
+### Movie with first screening -> 201
+POST {{server}}/movies/Movies
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "title": "Winter Lights",
+  "genre_code": "DRAMA",
+  "language_code": "EN",
+  "duration": 100,
+  "ageRating_code": "12",
+  "screenings": [
+    { "hall_ID": "b4218cad-8983-4bf4-877a-3b703f95f54a", "startAt": "2026-12-21T19:00:00Z" }
+  ]
+}
+
+
+### Screening end time = start + duration (Laugh Track 100 min -> endAt 16:40)
+POST {{server}}/movies/Screenings
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "movie_ID": "20197339-f09f-48b3-87c1-b51e882af815",
+  "hall_ID": "b4218cad-8983-4bf4-877a-3b703f95f54a",
+  "startAt": "2026-12-23T15:00:00Z"
+}
+
+
+### Overlap in Hall 1 (Starlight Run 20:10-22:20) -> 409
+POST {{server}}/movies/Screenings
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "movie_ID": "20197339-f09f-48b3-87c1-b51e882af815",
+  "hall_ID": "a3b5a9ff-039e-4bbc-8eb3-d74672083bde",
+  "startAt": "2026-12-18T22:00:00Z"
+}
+
+### Back-to-back in Hall 1 (starts 22:20 when previous ends) -> 201
+POST {{server}}/movies/Screenings
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "movie_ID": "20197339-f09f-48b3-87c1-b51e882af815",
+  "hall_ID": "a3b5a9ff-039e-4bbc-8eb3-d74672083bde",
+  "startAt": "2026-12-18T22:20:00Z"
+}
+
+### Deep insert: two overlapping screenings in one request -> 409
+POST {{server}}/movies/Movies
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "title": "Double Booking",
+  "genre_code": "DRAMA",
+  "language_code": "EN",
+  "duration": 100,
+  "ageRating_code": "12",
+  "screenings": [
+    { "hall_ID": "a3b5a9ff-039e-4bbc-8eb3-d74672083bde", "startAt": "2026-12-25T19:00:00Z" },
+    { "hall_ID": "a3b5a9ff-039e-4bbc-8eb3-d74672083bde", "startAt": "2026-12-25T20:00:00Z" }
+  ]
+}
+
+
+### Delete movie with orders (Starlight Run) -> 409
+DELETE {{server}}/movies/Movies(123860aa-cd0d-4719-8752-b46f3ec43df8)
+Authorization: Basic {{username}}:{{password}}
+
+### Delete screening with orders -> 409
+DELETE {{server}}/movies/Screenings(708528ba-c196-4113-8b35-7a3970ee69de)
+Authorization: Basic {{username}}:{{password}}
+
+### Delete screening without orders -> 204
+DELETE {{server}}/movies/Screenings(63aa680f-4512-432d-ab5c-6c5132922038)
+Authorization: Basic {{username}}:{{password}}
+
+
+### Review rating 6 -> 400 (ASSERT_RANGE 1-5)
+POST {{server}}/movies/Reviews
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "movie_ID": "20197339-f09f-48b3-87c1-b51e882af815",
+  "customer_ID": "4f571087-2f78-4244-962c-c0612afd0ea8",
+  "rating": 6,
+  "comment": "Too high"
+}
+
+### Review rating 4 -> 201
+POST {{server}}/movies/Reviews
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "movie_ID": "20197339-f09f-48b3-87c1-b51e882af815",
+  "customer_ID": "4f571087-2f78-4244-962c-c0612afd0ea8",
+  "rating": 4,
+  "comment": "Funny and warm."
+}
