@@ -289,3 +289,19 @@ Authorization: Basic {{username}}:{{password}}
     { "product_ID": "25e09253-332b-4ef8-a934-b7e6bc9b9649", "quantity": 2 }
   ]
 }
+
+
+### Prices from DB: 2x STUDENT (9.50) + 3x Popcorn large (6.50) -> 201, total 38.50 (client values ignored)
+POST {{server}}/orders/Orders
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "customer_ID": "4f571087-2f78-4244-962c-c0612afd0ea8",
+  "screening_ID": "0d3bf207-7565-4169-b485-ad5092c729ad",
+  "total": 1,
+  "items": [
+    { "ticketType_code": "STUDENT", "quantity": 2, "unitPrice": 0.01 },
+    { "product_ID": "d00ea462-c927-4910-9547-9d98828731d9", "quantity": 3 }
+  ]
+}
