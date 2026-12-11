@@ -1,0 +1,8 @@
+using { apcinema as db } from '../db/schema';
+
+service PlanningService @(path: '/planning') {
+    entity Screenings as projection on db.Screenings;
+
+    @readonly entity Halls  as projection on db.Halls;
+    @readonly entity Movies as projection on db.Movies;
+}
