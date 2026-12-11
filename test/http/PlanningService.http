@@ -80,3 +80,22 @@ Authorization: Basic {{username}}:{{password}}
 # @name Halls_GET
 GET {{server}}/planning/Halls
 Authorization: Basic {{username}}:{{password}}
+
+
+### Drag screening onto an occupied slot in Hall 1 -> 409
+PATCH {{server}}/planning/Screenings(63aa680f-4512-432d-ab5c-6c5132922038)
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{ "startAt": "2026-12-18T19:00:00Z" }
+
+### Drag screening to a free slot in Hall 2 -> 200, endAt recalculated (22:45)
+PATCH {{server}}/planning/Screenings(8db3fb25-f021-4112-a885-be2aa2de5451)
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{ "startAt": "2026-12-18T21:00:00Z" }
+
+### Delete screening with orders -> 409
+DELETE {{server}}/planning/Screenings(708528ba-c196-4113-8b35-7a3970ee69de)
+Authorization: Basic {{username}}:{{password}}

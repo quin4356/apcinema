@@ -19,6 +19,12 @@ export async function checkScreening (req) {
   if (await overlapInDb(s)) return req.error(409, OVERLAP)
 }
 
+export async function checkScreeningDelete (req) {
+  if (await SELECT.one.from('apcinema.Orders').columns('ID').where({ screening_ID: req.data.ID }))
+    return req.error(409, 'Screening has orders and cannot be deleted.')
+}
+
+
 export class MovieService extends cds.ApplicationService { init() {
 
   const { Movies, Screenings } = cds.entities('MovieService')
@@ -41,10 +47,7 @@ export class MovieService extends cds.ApplicationService { init() {
       return req.error(409, 'Movie has screenings with orders and cannot be deleted.')
   })
 
-  this.before ('DELETE', Screenings, async (req) => {
-    if (await SELECT.one.from(Orders).columns('ID').where({ screening_ID: req.data.ID }))
-      return req.error(409, 'Screening has orders and cannot be deleted.')
-  })
+  this.before ('DELETE', Screenings, checkScreeningDelete)
 
   return super.init()
 }}
