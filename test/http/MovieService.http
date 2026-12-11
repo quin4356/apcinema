@@ -390,3 +390,28 @@ Authorization: Basic {{username}}:{{password}}
 ### Delete screening without orders -> 204
 DELETE {{server}}/movies/Screenings(63aa680f-4512-432d-ab5c-6c5132922038)
 Authorization: Basic {{username}}:{{password}}
+
+
+### Review rating 6 -> 400 (ASSERT_RANGE 1-5)
+POST {{server}}/movies/Reviews
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "movie_ID": "20197339-f09f-48b3-87c1-b51e882af815",
+  "customer_ID": "4f571087-2f78-4244-962c-c0612afd0ea8",
+  "rating": 6,
+  "comment": "Too high"
+}
+
+### Review rating 4 -> 201
+POST {{server}}/movies/Reviews
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "movie_ID": "20197339-f09f-48b3-87c1-b51e882af815",
+  "customer_ID": "4f571087-2f78-4244-962c-c0612afd0ea8",
+  "rating": 4,
+  "comment": "Funny and warm."
+}
