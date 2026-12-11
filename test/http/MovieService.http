@@ -294,3 +294,34 @@ Authorization: Basic {{username}}:{{password}}
 # @name Customers_GET
 GET {{server}}/movies/Customers
 Authorization: Basic {{username}}:{{password}}
+
+
+
+### Movie without screening -> 400
+POST {{server}}/movies/Movies
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "title": "No Screening Movie",
+  "genre_code": "DRAMA",
+  "language_code": "EN",
+  "duration": 100,
+  "ageRating_code": "12"
+}
+
+### Movie with first screening -> 201
+POST {{server}}/movies/Movies
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "title": "Winter Lights",
+  "genre_code": "DRAMA",
+  "language_code": "EN",
+  "duration": 100,
+  "ageRating_code": "12",
+  "screenings": [
+    { "hall_ID": "b4218cad-8983-4bf4-877a-3b703f95f54a", "startAt": "2026-12-21T19:00:00Z" }
+  ]
+}
