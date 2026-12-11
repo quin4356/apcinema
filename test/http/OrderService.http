@@ -305,3 +305,30 @@ Authorization: Basic {{username}}:{{password}}
     { "product_ID": "d00ea462-c927-4910-9547-9d98828731d9", "quantity": 3 }
   ]
 }
+
+
+### Night Shift, Hall 4: 38/40 sold (cancelled order not counted) -> 3 tickets -> 409
+POST {{server}}/orders/Orders
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "customer_ID": "4f571087-2f78-4244-962c-c0612afd0ea8",
+  "screening_ID": "fc62468a-f7f9-4c10-8892-8816630c1a8e",
+  "items": [
+    { "ticketType_code": "STANDARD", "quantity": 3 }
+  ]
+}
+
+### Night Shift, Hall 4: last 2 seats -> 201
+POST {{server}}/orders/Orders
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "customer_ID": "4f571087-2f78-4244-962c-c0612afd0ea8",
+  "screening_ID": "fc62468a-f7f9-4c10-8892-8816630c1a8e",
+  "items": [
+    { "ticketType_code": "STANDARD", "quantity": 2 }
+  ]
+}
