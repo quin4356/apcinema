@@ -2,8 +2,8 @@ import cds from '@sap/cds'
 
 export class OrderService extends cds.ApplicationService { init() {
 
-  const { Orders, TicketTypes, Products, Screenings } = cds.entities('OrderService')
-  const { OrderItems } = cds.entities('apcinema')
+  const { Orders, TicketTypes, Products } = cds.entities('OrderService')
+  const { ScreeningSeats } = cds.entities('apcinema')
 
   this.before ('CREATE', Orders, async (req) => {
     const { items } = req.data
@@ -24,14 +24,9 @@ export class OrderService extends cds.ApplicationService { init() {
     }
     req.data.total = Math.round(total * 100) / 100
 
-    const screening_ID = req.data.screening_ID ?? req.data.screening?.ID
-    const screening = await SELECT.one.from(Screenings, screening_ID).columns('hall.capacity as capacity')
-    if (!screening) return req.error(400, 'Unknown screening.')
-    const { sold } = await SELECT.one.from(OrderItems).columns('sum(quantity) as sold').where({
-      'order.screening_ID': screening_ID, 'order.status_code': { '!=': 'CANCELLED' }, ticketType_code: { '!=': null }
-    })
-    const free = screening.capacity - (sold ?? 0)
-    if (tickets > free) return req.error(409, `Only ${free} seats left for this screening.`)
+    const seats = await SELECT.one.from(ScreeningSeats, req.data.screening_ID ?? req.data.screening?.ID).columns('freeSeats')
+    if (!seats) return req.error(400, 'Unknown screening.')
+    if (tickets > seats.freeSeats) return req.error(409, `Only ${seats.freeSeats} seats left for this screening.`)
   })
 
   return super.init()
