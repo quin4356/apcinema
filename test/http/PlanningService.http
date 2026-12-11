@@ -1,0 +1,82 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### Screenings
+# @name Screenings_GET
+GET {{server}}/planning/Screenings
+Authorization: Basic {{username}}:{{password}}
+
+
+### Screenings
+# @name Screenings_POST
+POST {{server}}/planning/Screenings
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "24359273-eb77-44f6-b705-926fbbed7193",
+  "hall": {
+    "ID": "22463672-efdd-4cb4-8564-c28bb0ad7a8d"
+  },
+  "startAt": "2005-11-29T00:00:00.000Z"
+}
+
+
+### Screenings
+# @name Screenings_PATCH
+PATCH {{server}}/planning/Screenings/24359273-eb77-44f6-b705-926fbbed7193
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "24359273-eb77-44f6-b705-926fbbed7193",
+  "hall": {
+    "ID": "22463672-efdd-4cb4-8564-c28bb0ad7a8d"
+  },
+  "startAt": "2005-11-29T00:00:00.000Z"
+}
+
+
+### Screenings
+# @name Screenings_DELETE
+DELETE {{server}}/planning/Screenings/24359273-eb77-44f6-b705-926fbbed7193
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### Movies
+# @name Movies_GET
+GET {{server}}/planning/Movies
+Authorization: Basic {{username}}:{{password}}
+
+
+### Genres
+# @name Genres_GET
+GET {{server}}/planning/Genres
+Authorization: Basic {{username}}:{{password}}
+
+
+### Languages
+# @name Languages_GET
+GET {{server}}/planning/Languages
+Authorization: Basic {{username}}:{{password}}
+
+
+### Countries
+# @name Countries_GET
+GET {{server}}/planning/Countries
+Authorization: Basic {{username}}:{{password}}
+
+
+### AgeRatings
+# @name AgeRatings_GET
+GET {{server}}/planning/AgeRatings
+Authorization: Basic {{username}}:{{password}}
+
+
+### Halls
+# @name Halls_GET
+GET {{server}}/planning/Halls
+Authorization: Basic {{username}}:{{password}}

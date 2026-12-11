@@ -1,0 +1,225 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### Orders
+# @name Orders_GET
+GET {{server}}/orders/Orders
+Authorization: Basic {{username}}:{{password}}
+
+
+### Orders
+# @name Orders_POST
+POST {{server}}/orders/Orders
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "27119624-06b7-48f1-a757-e7d40e2c756f",
+  "customer": {
+    "ID": "16124998-3752-4ace-afc2-d6984c5d8985"
+  },
+  "screening": {
+    "ID": "18351344-ba34-4abf-bb6c-471ca0f64205"
+  },
+  "currency": {
+    "code": "056"
+  },
+  "items": [
+    {
+      "ID": "29025991-2d44-40b9-98c3-f92d976bfafa",
+      "ticketType": {
+        "code": "TicketTypes-29744272"
+      },
+      "product": {
+        "ID": "21006835-e700-46c1-a612-0d0da70cedf0"
+      },
+      "quantity": 290,
+      "unitPrice": 7072164.11
+    },
+    {
+      "ID": "29025992-2c75-414a-95f5-fb190e41f214",
+      "ticketType": {
+        "code": "TicketTypes-12182460"
+      },
+      "product": {
+        "ID": "75750587-bf4d-4334-8f06-8b5a7dc6356a"
+      },
+      "quantity": 384,
+      "unitPrice": 5495806.96
+    }
+  ]
+}
+
+
+### Orders
+# @name Orders_PATCH
+PATCH {{server}}/orders/Orders/27119624-06b7-48f1-a757-e7d40e2c756f
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "27119624-06b7-48f1-a757-e7d40e2c756f",
+  "customer": {
+    "ID": "16124998-3752-4ace-afc2-d6984c5d8985"
+  },
+  "screening": {
+    "ID": "18351344-ba34-4abf-bb6c-471ca0f64205"
+  },
+  "currency": {
+    "code": "056"
+  },
+  "items": [
+    {
+      "ID": "29025991-2d44-40b9-98c3-f92d976bfafa",
+      "ticketType": {
+        "code": "TicketTypes-29744272"
+      },
+      "product": {
+        "ID": "21006835-e700-46c1-a612-0d0da70cedf0"
+      },
+      "quantity": 290,
+      "unitPrice": 7072164.11
+    },
+    {
+      "ID": "29025992-2c75-414a-95f5-fb190e41f214",
+      "ticketType": {
+        "code": "TicketTypes-12182460"
+      },
+      "product": {
+        "ID": "75750587-bf4d-4334-8f06-8b5a7dc6356a"
+      },
+      "quantity": 384,
+      "unitPrice": 5495806.96
+    }
+  ]
+}
+
+
+### Orders
+# @name Orders_DELETE
+DELETE {{server}}/orders/Orders/27119624-06b7-48f1-a757-e7d40e2c756f
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### Customers
+# @name Customers_GET
+GET {{server}}/orders/Customers
+Authorization: Basic {{username}}:{{password}}
+
+
+### Movies
+# @name Movies_GET
+GET {{server}}/orders/Movies
+Authorization: Basic {{username}}:{{password}}
+
+
+### Genres
+# @name Genres_GET
+GET {{server}}/orders/Genres
+Authorization: Basic {{username}}:{{password}}
+
+
+### Languages
+# @name Languages_GET
+GET {{server}}/orders/Languages
+Authorization: Basic {{username}}:{{password}}
+
+
+### Countries
+# @name Countries_GET
+GET {{server}}/orders/Countries
+Authorization: Basic {{username}}:{{password}}
+
+
+### AgeRatings
+# @name AgeRatings_GET
+GET {{server}}/orders/AgeRatings
+Authorization: Basic {{username}}:{{password}}
+
+
+### Screenings
+# @name Screenings_GET
+GET {{server}}/orders/Screenings
+Authorization: Basic {{username}}:{{password}}
+
+
+### Halls
+# @name Halls_GET
+GET {{server}}/orders/Halls
+Authorization: Basic {{username}}:{{password}}
+
+
+### OrderStatus
+# @name OrderStatus_GET
+GET {{server}}/orders/OrderStatus
+Authorization: Basic {{username}}:{{password}}
+
+
+### Currencies
+# @name Currencies_GET
+GET {{server}}/orders/Currencies
+Authorization: Basic {{username}}:{{password}}
+
+
+### OrderItems
+# @name OrderItems_GET
+GET {{server}}/orders/OrderItems
+Authorization: Basic {{username}}:{{password}}
+
+
+### OrderItems
+# @name OrderItems_POST
+POST {{server}}/orders/OrderItems
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "29025991-2d44-40b9-98c3-f92d976bfafa",
+  "ticketType": {
+    "code": "TicketTypes-29744272"
+  },
+  "product": {
+    "ID": "21006835-e700-46c1-a612-0d0da70cedf0"
+  },
+  "quantity": 290
+}
+
+
+### OrderItems
+# @name OrderItems_PATCH
+PATCH {{server}}/orders/OrderItems/29025991-2d44-40b9-98c3-f92d976bfafa
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "29025991-2d44-40b9-98c3-f92d976bfafa",
+  "ticketType": {
+    "code": "TicketTypes-29744272"
+  },
+  "product": {
+    "ID": "21006835-e700-46c1-a612-0d0da70cedf0"
+  },
+  "quantity": 290
+}
+
+
+### OrderItems
+# @name OrderItems_DELETE
+DELETE {{server}}/orders/OrderItems/29025991-2d44-40b9-98c3-f92d976bfafa
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### TicketTypes
+# @name TicketTypes_GET
+GET {{server}}/orders/TicketTypes
+Authorization: Basic {{username}}:{{password}}
+
+
+### Products
+# @name Products_GET
+GET {{server}}/orders/Products
+Authorization: Basic {{username}}:{{password}}
