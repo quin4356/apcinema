@@ -223,3 +223,28 @@ Authorization: Basic {{username}}:{{password}}
 # @name Products_GET
 GET {{server}}/orders/Products
 Authorization: Basic {{username}}:{{password}}
+
+
+
+### Order without items -> 400
+POST {{server}}/orders/Orders
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "customer_ID": "4f571087-2f78-4244-962c-c0612afd0ea8",
+  "screening_ID": "0d3bf207-7565-4169-b485-ad5092c729ad"
+}
+
+### Order with one ticket line -> 201
+POST {{server}}/orders/Orders
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "customer_ID": "4f571087-2f78-4244-962c-c0612afd0ea8",
+  "screening_ID": "0d3bf207-7565-4169-b485-ad5092c729ad",
+  "items": [
+    { "ticketType_code": "STANDARD", "quantity": 2 }
+  ]
+}
