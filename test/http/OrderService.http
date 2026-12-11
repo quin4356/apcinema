@@ -332,3 +332,8 @@ Authorization: Basic {{username}}:{{password}}
     { "ticketType_code": "STANDARD", "quantity": 2 }
   ]
 }
+
+
+### Free seats per screening (Night Shift: sold 38, free 2)
+GET {{server}}/orders/Screenings?$expand=seats&$orderby=startAt
+Authorization: Basic {{username}}:{{password}}
