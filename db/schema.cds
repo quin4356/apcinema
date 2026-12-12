@@ -148,3 +148,20 @@ entity MovieOccupancy as
     group by
         Movies.ID,
         Movies.title;
+
+entity MovieLeaderboard as
+    select from MovieRatings
+    inner join MovieOccupancy
+        on MovieOccupancy.ID = MovieRatings.ID
+    {
+        key MovieRatings.ID,
+            MovieRatings.title,
+            MovieRatings.avgRating,
+            MovieRatings.reviewCount,
+            MovieOccupancy.soldTickets,
+            MovieOccupancy.totalSeats,
+            MovieOccupancy.occupancy,
+            rank() over (
+                order by MovieRatings.avgRating desc, MovieRatings.reviewCount desc
+            ) as rank : Integer
+    };
