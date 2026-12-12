@@ -131,3 +131,20 @@ entity MovieRatings as
     group by
         Movies.ID,
         Movies.title;
+
+entity MovieOccupancy as
+    select from Movies
+    left join Screenings
+        on Screenings.movie.ID = Movies.ID
+    left join ScreeningSeats
+        on ScreeningSeats.ID = Screenings.ID
+    {
+        key Movies.ID,
+            Movies.title,
+            coalesce(sum(ScreeningSeats.soldTickets), 0) as soldTickets : Integer,
+            coalesce(sum(ScreeningSeats.capacity), 0)    as totalSeats  : Integer,
+            coalesce(round(100.0 * sum(ScreeningSeats.soldTickets) / nullif(sum(ScreeningSeats.capacity), 0), 2), 0) as occupancy : Decimal(5, 2)
+    }
+    group by
+        Movies.ID,
+        Movies.title;
