@@ -307,7 +307,7 @@ Authorization: Basic {{username}}:{{password}}
 }
 
 
-### Night Shift, Hall 4: 38/40 sold (cancelled order not counted) -> 3 tickets -> 409
+### Night Shift, Hall 4: 38/40 sold -> 3 tickets -> 409
 POST {{server}}/orders/Orders
 Content-Type: application/json
 Authorization: Basic {{username}}:{{password}}

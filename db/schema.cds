@@ -85,7 +85,7 @@ entity Orders : cuid, managed {
     orderDate : DateTime @cds.on.insert: $now  @readonly;
     customer  : Association to Customers  @mandatory  @assert.target;
     screening : Association to Screenings @mandatory  @assert.target;
-    status    : Association to OrderStatus default 'OPEN'  @readonly;
+    status    : Association to OrderStatus default 'DRAFT'  @readonly;
     total     : Decimal(9, 2) @readonly;
     currency  : Currency;
     items     : Composition of many OrderItems on items.order = $self;
@@ -103,8 +103,7 @@ entity OrderItems : cuid {
 entity ScreeningSeats as
     select from Screenings
     left join Orders
-        on  Orders.screening.ID = Screenings.ID
-        and Orders.status.code  <> 'CANCELLED'
+        on Orders.screening.ID = Screenings.ID
     left join OrderItems
         on  OrderItems.order.ID = Orders.ID
         and OrderItems.ticketType.code is not null

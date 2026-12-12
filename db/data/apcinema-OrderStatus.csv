@@ -1,4 +1,3 @@
 code,name,descr,criticality
-OPEN,Open,Order created and not yet paid,2
+DRAFT,Draft,Order created and not yet paid,2
 PAID,Paid,Order paid,3
-CANCELLED,Cancelled,Order cancelled,1

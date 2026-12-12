@@ -1,11 +1,13 @@
 import cds from '@sap/cds'
 
+const GAP = 25 // minutes between two screenings in the same hall
 const iso = (date) => new Date(date).toISOString().slice(0, 19) + 'Z'
-const endAt = (startAt, duration) => iso(new Date(startAt).getTime() + duration * 60000)
-const clash = (a, b) => a.hall_ID === b.hall_ID && a.startAt < b.endAt && a.endAt > b.startAt
+const plus = (date, minutes) => iso(new Date(date).getTime() + minutes * 60000)
+const endAt = (startAt, duration) => plus(startAt, duration)
+const clash = (a, b) => a.hall_ID === b.hall_ID && a.startAt < plus(b.endAt, GAP) && plus(a.endAt, GAP) > b.startAt
 const overlapInDb = (s) => SELECT.one.from('apcinema.Screenings').columns('ID')
-  .where({ hall_ID: s.hall_ID, startAt: { '<': s.endAt }, endAt: { '>': s.startAt }, ID: { '!=': s.ID } })
-const OVERLAP = 'Screening overlaps with another screening in the same hall.'
+  .where({ hall_ID: s.hall_ID, startAt: { '<': plus(s.endAt, GAP) }, endAt: { '>': plus(s.startAt, -GAP) }, ID: { '!=': s.ID } })
+const OVERLAP = 'Screening needs at least 25 minutes before and after other screenings in the same hall.'
 
 export async function checkScreening (req) {
   const { Screenings, Movies } = cds.entities('apcinema')
