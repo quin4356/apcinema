@@ -117,3 +117,17 @@ entity ScreeningSeats as
     group by
         Screenings.ID,
         Screenings.hall.capacity;
+
+entity MovieRatings as
+    select from Movies
+    left join Reviews
+        on Reviews.movie.ID = Movies.ID
+    {
+        key Movies.ID,
+            Movies.title,
+            round(coalesce(avg(Reviews.rating), 0), 2) as avgRating   : Decimal(3, 2),
+            count(Reviews.ID)                          as reviewCount : Integer
+    }
+    group by
+        Movies.ID,
+        Movies.title;
