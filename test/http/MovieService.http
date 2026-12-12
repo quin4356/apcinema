@@ -339,7 +339,7 @@ Authorization: Basic {{username}}:{{password}}
 }
 
 
-### Overlap in Hall 1 (Starlight Run 20:10-22:20) -> 409
+### Overlap in Hall 1 (Starlight Run 20:35-22:45) -> 409
 POST {{server}}/movies/Screenings
 Content-Type: application/json
 Authorization: Basic {{username}}:{{password}}
@@ -350,7 +350,7 @@ Authorization: Basic {{username}}:{{password}}
   "startAt": "2026-12-18T22:00:00Z"
 }
 
-### Back-to-back in Hall 1 (starts 22:20 when previous ends) -> 201
+### Only 15 minutes after Starlight Run in Hall 1 (starts 23:00) -> 409
 POST {{server}}/movies/Screenings
 Content-Type: application/json
 Authorization: Basic {{username}}:{{password}}
@@ -358,7 +358,18 @@ Authorization: Basic {{username}}:{{password}}
 {
   "movie_ID": "20197339-f09f-48b3-87c1-b51e882af815",
   "hall_ID": "a3b5a9ff-039e-4bbc-8eb3-d74672083bde",
-  "startAt": "2026-12-18T22:20:00Z"
+  "startAt": "2026-12-18T23:00:00Z"
+}
+
+### Exactly 25 minutes after Starlight Run in Hall 1 (starts 23:10) -> 201
+POST {{server}}/movies/Screenings
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "movie_ID": "20197339-f09f-48b3-87c1-b51e882af815",
+  "hall_ID": "a3b5a9ff-039e-4bbc-8eb3-d74672083bde",
+  "startAt": "2026-12-18T23:10:00Z"
 }
 
 ### Deep insert: two overlapping screenings in one request -> 409
