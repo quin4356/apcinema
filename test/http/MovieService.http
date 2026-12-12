@@ -1,6 +1,6 @@
 @server=http://localhost:4004
-@username=alice
-@password=
+@username=manager
+@password=manager
 
 
 ### Movies
@@ -426,3 +426,22 @@ Authorization: Basic {{username}}:{{password}}
   "rating": 4,
   "comment": "Funny and warm."
 }
+
+
+### Roles: Cashier creates a movie -> 403
+POST {{server}}/movies/Movies
+Content-Type: application/json
+Authorization: Basic cashier:cashier
+
+{ "title": "Not Allowed", "genre_code": "DRAMA", "language_code": "EN", "duration": 90, "ageRating_code": "12" }
+
+### Roles: Cashier adds a review -> 201
+POST {{server}}/movies/Reviews
+Content-Type: application/json
+Authorization: Basic cashier:cashier
+
+{ "movie_ID": "20197339-f09f-48b3-87c1-b51e882af815", "customer_ID": "4f571087-2f78-4244-962c-c0612afd0ea8", "rating": 5, "comment": "Great evening." }
+
+### Roles: user without Manager or Cashier role (alice) -> 403
+GET {{server}}/movies/Movies
+Authorization: Basic alice:
