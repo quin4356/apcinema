@@ -1,6 +1,6 @@
 using { apcinema as db } from '../db/schema';
 
-service OrderService @(path: '/orders') {
+service OrderService @(path: '/orders', requires: ['Manager', 'Cashier']) {
     entity Orders     as projection on db.Orders;
     entity OrderItems as projection on db.OrderItems;
 

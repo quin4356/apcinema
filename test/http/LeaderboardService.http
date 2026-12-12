@@ -1,6 +1,6 @@
 @server=http://localhost:4004
-@username=alice
-@password=
+@username=manager
+@password=manager
 
 
 ### MovieLeaderboard

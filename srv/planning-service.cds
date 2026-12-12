@@ -1,6 +1,10 @@
 using { apcinema as db } from '../db/schema';
 
-service PlanningService @(path: '/planning') {
+service PlanningService @(path: '/planning', requires: ['Manager', 'Cashier']) {
+    @restrict: [
+        { grant: '*',                          to: 'Manager' },
+        { grant: ['READ', 'UPDATE', 'DELETE'], to: 'Cashier' }
+    ]
     entity Screenings as projection on db.Screenings;
 
     @readonly entity Halls  as projection on db.Halls;

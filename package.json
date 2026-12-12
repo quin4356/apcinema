@@ -12,5 +12,17 @@
   "scripts": {
     "start": "cds-serve"
   },
-  "private": true
+  "private": true,
+  "cds": {
+    "requires": {
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "manager": { "password": "manager", "roles": ["Manager"] },
+          "cashier": { "password": "cashier", "roles": ["Cashier"] },
+          "*": false
+        }
+      }
+    }
+  }
 }
