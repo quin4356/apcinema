@@ -1,0 +1,9 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### MovieLeaderboard
+# @name MovieLeaderboard_GET
+GET {{server}}/leaderboard/MovieLeaderboard
+Authorization: Basic {{username}}:{{password}}
