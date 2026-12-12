@@ -117,3 +117,51 @@ entity ScreeningSeats as
     group by
         Screenings.ID,
         Screenings.hall.capacity;
+
+entity MovieRatings as
+    select from Movies
+    left join Reviews
+        on Reviews.movie.ID = Movies.ID
+    {
+        key Movies.ID,
+            Movies.title,
+            round(coalesce(avg(Reviews.rating), 0), 2) as avgRating   : Decimal(3, 2),
+            count(Reviews.ID)                          as reviewCount : Integer
+    }
+    group by
+        Movies.ID,
+        Movies.title;
+
+entity MovieOccupancy as
+    select from Movies
+    left join Screenings
+        on Screenings.movie.ID = Movies.ID
+    left join ScreeningSeats
+        on ScreeningSeats.ID = Screenings.ID
+    {
+        key Movies.ID,
+            Movies.title,
+            coalesce(sum(ScreeningSeats.soldTickets), 0) as soldTickets : Integer,
+            coalesce(sum(ScreeningSeats.capacity), 0)    as totalSeats  : Integer,
+            coalesce(round(100.0 * sum(ScreeningSeats.soldTickets) / nullif(sum(ScreeningSeats.capacity), 0), 2), 0) as occupancy : Decimal(5, 2)
+    }
+    group by
+        Movies.ID,
+        Movies.title;
+
+entity MovieLeaderboard as
+    select from MovieRatings
+    inner join MovieOccupancy
+        on MovieOccupancy.ID = MovieRatings.ID
+    {
+        key MovieRatings.ID,
+            MovieRatings.title,
+            MovieRatings.avgRating,
+            MovieRatings.reviewCount,
+            MovieOccupancy.soldTickets,
+            MovieOccupancy.totalSeats,
+            MovieOccupancy.occupancy,
+            rank() over (
+                order by MovieRatings.avgRating desc, MovieRatings.reviewCount desc
+            ) as rank : Integer
+    };
