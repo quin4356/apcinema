@@ -114,3 +114,21 @@ Content-Type: application/json
 Authorization: Basic cashier:cashier
 
 { "startAt": "2026-12-19T21:05:00Z" }
+
+### Past: create a screening on 01/12 (setup, Manager) -> 201
+POST {{server}}/planning/Screenings
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{ "ID": "34201866-345f-420a-8087-48c745e468ec", "movie_ID": "20197339-f09f-48b3-87c1-b51e882af815", "hall_ID": "a3b5a9ff-039e-4bbc-8eb3-d74672083bde", "startAt": "2026-12-01T18:00:00Z" }
+
+### Past: Cashier moves that past screening -> 409
+PATCH {{server}}/planning/Screenings(34201866-345f-420a-8087-48c745e468ec)
+Content-Type: application/json
+Authorization: Basic cashier:cashier
+
+{ "startAt": "2026-12-28T18:00:00Z" }
+
+### Past: Manager deletes that past screening -> 409
+DELETE {{server}}/planning/Screenings(34201866-345f-420a-8087-48c745e468ec)
+Authorization: Basic {{username}}:{{password}}

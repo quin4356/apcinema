@@ -8,10 +8,12 @@ const clash = (a, b) => a.hall_ID === b.hall_ID && a.startAt < plus(b.endAt, GAP
 const overlapInDb = (s) => SELECT.one.from('apcinema.Screenings').columns('ID')
   .where({ hall_ID: s.hall_ID, startAt: { '<': plus(s.endAt, GAP) }, endAt: { '>': plus(s.startAt, -GAP) }, ID: { '!=': s.ID } })
 const OVERLAP = 'Screening needs at least 25 minutes before and after other screenings in the same hall.'
+const PAST = 'Only screenings in the future can be changed or deleted.'
 
 export async function checkScreening (req) {
   const { Screenings, Movies } = cds.entities('apcinema')
   const old = req.event === 'UPDATE' ? await SELECT.one.from(Screenings, req.data.ID) : {}
+  if (old?.startAt && old.startAt <= iso(Date.now())) return req.error(409, PAST)
   const s = { ...old, ...req.data }
   if (!s.startAt) return
   const movie = await SELECT.one.from(Movies, s.movie_ID).columns('duration')
@@ -22,6 +24,8 @@ export async function checkScreening (req) {
 }
 
 export async function checkScreeningDelete (req) {
+  const screening = await SELECT.one.from('apcinema.Screenings', req.data.ID).columns('startAt')
+  if (screening && screening.startAt <= iso(Date.now())) return req.error(409, PAST)
   if (await SELECT.one.from('apcinema.Orders').columns('ID').where({ screening_ID: req.data.ID }))
     return req.error(409, 'Screening has orders and cannot be deleted.')
 }
