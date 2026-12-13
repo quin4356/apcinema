@@ -445,3 +445,9 @@ Authorization: Basic cashier:cashier
 ### Roles: user without Manager or Cashier role (alice) -> 403
 GET {{server}}/movies/Movies
 Authorization: Basic alice:
+
+
+
+### Average rating per movie, highest first (Starlight Run 4.50)
+GET {{server}}/movies/Movies?$select=title,avgRating&$orderby=avgRating desc
+Authorization: Basic {{username}}:{{password}}
