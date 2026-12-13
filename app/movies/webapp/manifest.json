@@ -91,12 +91,23 @@
           "target": [
             "TargetMovieList"
           ]
+        },
+        {
+          "name": "RouteMovieDetail",
+          "pattern": "movies/{movieId}",
+          "target": [
+            "TargetMovieDetail"
+          ]
         }
       ],
       "targets": {
         "TargetMovieList": {
           "id": "MovieList",
           "name": "MovieList"
+        },
+        "TargetMovieDetail": {
+          "id": "MovieDetail",
+          "name": "MovieDetail"
         }
       }
     },

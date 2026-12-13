@@ -1,0 +1,70 @@
+<mvc:View controllerName="apcinema.movies.controller.MovieDetail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+    <!-- Everything on this page is relative to one movie (bindElement in the controller) -->
+    <Page id="movieDetailPage" title="{title}" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <ObjectHeader title="{title}" responsive="true">
+                <attributes>
+                    <ObjectAttribute title="{i18n>colGenre}" text="{genre/name}"/>
+                    <ObjectAttribute title="{i18n>colLanguage}" text="{language/name}"/>
+                    <ObjectAttribute title="{i18n>colDuration}" text="{duration} {i18n>minutes}"/>
+                    <ObjectAttribute title="{i18n>ageRating}" text="{ageRating/name}"/>
+                </attributes>
+            </ObjectHeader>
+            <VBox class="sapUiSmallMargin">
+                <Title text="{i18n>synopsis}"/>
+                <Text text="{synopsis}" class="sapUiSmallMarginBottom"/>
+                <Title text="{i18n>colRating}"/>
+                <core:Fragment fragmentName="apcinema.movies.view.fragment.AverageRating" type="XML"/>
+            </VBox>
+            <Table id="screeningTable" headerText="{i18n>screenings}"
+                noDataText="{i18n>noScreenings}"
+                items="{
+                    path: 'screenings',
+                    parameters: { $expand: 'hall' },
+                    sorter: { path: 'startAt' }
+                }">
+                <columns>
+                    <Column><Text text="{i18n>hall}"/></Column>
+                    <Column><Text text="{i18n>date}"/></Column>
+                    <Column><Text text="{i18n>time}"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{hall/name}"/>
+                            <Text text="{ path: 'startAt', type: 'sap.ui.model.odata.type.DateTimeOffset', formatOptions: { pattern: 'dd/MM/yyyy' }, constraints: { V4: true } }"/>
+                            <Text text="{ path: 'startAt', type: 'sap.ui.model.odata.type.DateTimeOffset', formatOptions: { pattern: 'HH:mm' }, constraints: { V4: true } }"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+            <Table id="reviewTable" headerText="{i18n>reviews}" class="sapUiMediumMarginTop"
+                noDataText="{i18n>noReviews}"
+                items="{
+                    path: 'reviews',
+                    parameters: { $expand: 'customer' },
+                    sorter: { path: 'createdAt', descending: true }
+                }">
+                <columns>
+                    <Column width="8rem"><Text text="{i18n>rating}"/></Column>
+                    <Column><Text text="{i18n>comment}"/></Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>visitor}"/></Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>date}"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <RatingIndicator value="{rating}" displayOnly="true" iconSize="1rem"/>
+                            <Text text="{comment}"/>
+                            <Text text="{customer/firstName} {customer/lastName}"/>
+                            <Text text="{ path: 'createdAt', type: 'sap.ui.model.odata.type.DateTimeOffset', formatOptions: { pattern: 'dd/MM/yyyy' }, constraints: { V4: true, precision: 7 } }"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

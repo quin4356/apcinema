@@ -42,18 +42,13 @@
                     <Column><Text text="{i18n>colRating}"/></Column>
                 </columns>
                 <items>
-                    <ColumnListItem>
+                    <ColumnListItem type="Navigation" press=".onMoviePress">
                         <cells>
                             <ObjectIdentifier title="{title}"/>
                             <Text text="{genre/name}"/>
                             <Text text="{language/name}"/>
                             <ObjectNumber number="{duration}" unit="{i18n>minutes}"/>
-                            <HBox alignItems="Center">
-                                <!-- %{...} = raw value, needed to compare with 0 -->
-                                <RatingIndicator value="{avgRating}" displayOnly="true" iconSize="1rem"
-                                    visible="{= %{avgRating} > 0 }" class="sapUiTinyMarginEnd"/>
-                                <Text text="{= %{avgRating} > 0 ? ${avgRating} : ${i18n>noReviews} }"/>
-                            </HBox>
+                            <core:Fragment fragmentName="apcinema.movies.view.fragment.AverageRating" type="XML"/>
                         </cells>
                     </ColumnListItem>
                 </items>

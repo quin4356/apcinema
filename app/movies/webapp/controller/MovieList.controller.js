@@ -31,6 +31,11 @@ sap.ui.define([
         onSort() {
             const sKey = this.byId("sortSelect").getSelectedKey();
             this.byId("movieTable").getBinding("items").sort(new Sorter(sKey, sKey === "avgRating"));
+        },
+
+        onMoviePress(oEvent) {
+            const sId = oEvent.getSource().getBindingContext().getProperty("ID");
+            this.getOwnerComponent().getRouter().navTo("RouteMovieDetail", { movieId: sId });
         }
     });
 });
