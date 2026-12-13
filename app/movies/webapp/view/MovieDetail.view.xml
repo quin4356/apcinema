@@ -41,13 +41,20 @@
                     </ColumnListItem>
                 </items>
             </Table>
-            <Table id="reviewTable" headerText="{i18n>reviews}" class="sapUiMediumMarginTop"
+            <Table id="reviewTable" class="sapUiMediumMarginTop"
                 noDataText="{i18n>noReviews}"
                 items="{
                     path: 'reviews',
                     parameters: { $expand: 'customer' },
                     sorter: { path: 'createdAt', descending: true }
                 }">
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title text="{i18n>reviews}"/>
+                        <ToolbarSpacer/>
+                        <Button text="{i18n>addReview}" icon="sap-icon://add" press=".onOpenReviewDialog"/>
+                    </OverflowToolbar>
+                </headerToolbar>
                 <columns>
                     <Column width="8rem"><Text text="{i18n>rating}"/></Column>
                     <Column><Text text="{i18n>comment}"/></Column>
