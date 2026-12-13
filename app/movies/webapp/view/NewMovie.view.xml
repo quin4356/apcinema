@@ -1,0 +1,52 @@
+<mvc:View controllerName="apcinema.movies.controller.NewMovie"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns="sap.m">
+    <!-- Input is kept in the JSON model "newMovie" until Save -->
+    <Page id="newMoviePage" title="{i18n>newMovie}" showNavButton="true" navButtonPress=".onCancel">
+        <content>
+            <form:SimpleForm editable="true" layout="ResponsiveGridLayout">
+                <core:Title text="{i18n>movie}"/>
+                <Label text="{i18n>colTitle}" labelFor="titleInput" required="true"/>
+                <Input id="titleInput" value="{newMovie>/title}" maxLength="150"/>
+                <Label text="{i18n>colGenre}" labelFor="genreInput" required="true"/>
+                <ComboBox id="genreInput" selectedKey="{newMovie>/genre_code}"
+                    items="{ path: '/Genres', sorter: { path: 'name' } }">
+                    <core:Item key="{code}" text="{name}"/>
+                </ComboBox>
+                <Label text="{i18n>colLanguage}" labelFor="languageInput" required="true"/>
+                <ComboBox id="languageInput" selectedKey="{newMovie>/language_code}"
+                    items="{ path: '/Languages', sorter: { path: 'name' } }">
+                    <core:Item key="{code}" text="{name}"/>
+                </ComboBox>
+                <Label text="{i18n>durationMinutes}" labelFor="durationInput" required="true"/>
+                <Input id="durationInput" type="Number" value="{newMovie>/duration}"/>
+                <Label text="{i18n>ageRating}" labelFor="ageRatingInput" required="true"/>
+                <ComboBox id="ageRatingInput" selectedKey="{newMovie>/ageRating_code}"
+                    items="{/AgeRatings}">
+                    <core:Item key="{code}" text="{name}"/>
+                </ComboBox>
+                <Label text="{i18n>synopsis}" labelFor="synopsisInput"/>
+                <TextArea id="synopsisInput" value="{newMovie>/synopsis}" rows="4" maxLength="2000"/>
+
+                <core:Title text="{i18n>firstScreening}"/>
+                <Label text="{i18n>hall}" labelFor="hallInput" required="true"/>
+                <ComboBox id="hallInput" selectedKey="{newMovie>/hall_ID}"
+                    items="{ path: '/Halls', sorter: { path: 'name' } }">
+                    <core:Item key="{ID}" text="{name}"/>
+                </ComboBox>
+                <Label text="{i18n>startAt}" labelFor="startInput" required="true"/>
+                <DateTimePicker id="startInput"
+                    value="{ path: 'newMovie>/startAt', type: 'sap.ui.model.type.DateTime', formatOptions: { pattern: 'dd/MM/yyyy HH:mm' } }"/>
+            </form:SimpleForm>
+        </content>
+        <footer>
+            <OverflowToolbar>
+                <ToolbarSpacer/>
+                <Button text="{i18n>save}" type="Emphasized" press=".onSave"/>
+                <Button text="{i18n>cancel}" press=".onCancel"/>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

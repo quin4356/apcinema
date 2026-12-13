@@ -48,7 +48,8 @@
       "minUI5Version": "1.154.0",
       "libs": {
         "sap.m": {},
-        "sap.ui.core": {}
+        "sap.ui.core": {},
+        "sap.ui.layout": {}
       }
     },
     "contentDensities": {
@@ -93,6 +94,13 @@
           ]
         },
         {
+          "name": "RouteNewMovie",
+          "pattern": "movies/new",
+          "target": [
+            "TargetNewMovie"
+          ]
+        },
+        {
           "name": "RouteMovieDetail",
           "pattern": "movies/{movieId}",
           "target": [
@@ -104,6 +112,10 @@
         "TargetMovieList": {
           "id": "MovieList",
           "name": "MovieList"
+        },
+        "TargetNewMovie": {
+          "id": "NewMovie",
+          "name": "NewMovie"
         },
         "TargetMovieDetail": {
           "id": "MovieDetail",

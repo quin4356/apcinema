@@ -36,6 +36,10 @@ sap.ui.define([
         onMoviePress(oEvent) {
             const sId = oEvent.getSource().getBindingContext().getProperty("ID");
             this.getOwnerComponent().getRouter().navTo("RouteMovieDetail", { movieId: sId });
+        },
+
+        onNewMovie() {
+            this.getOwnerComponent().getRouter().navTo("RouteNewMovie");
         }
     });
 });

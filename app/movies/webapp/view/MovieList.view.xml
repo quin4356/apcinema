@@ -3,6 +3,9 @@
     xmlns:core="sap.ui.core"
     xmlns="sap.m">
     <Page id="movieListPage" title="{i18n>title}">
+        <headerContent>
+            <Button text="{i18n>newMovie}" icon="sap-icon://add" type="Emphasized" press=".onNewMovie"/>
+        </headerContent>
         <content>
             <Table id="movieTable"
                 noDataText="{i18n>noMovies}"
