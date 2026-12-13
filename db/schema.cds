@@ -63,8 +63,9 @@ entity Movies : cuid, managed {
     synopsis   : String(2000);
     screenings : Composition of many Screenings on screenings.movie = $self;
     reviews    : Composition of many Reviews on reviews.movie = $self;
+    ratings    : Association to MovieRatings on ratings.ID = $self.ID;
+    avgRating  : Decimal(3, 2) = ratings.avgRating;
 }
-
 entity Screenings : cuid, managed {
     movie   : Association to Movies;
     hall    : Association to Halls @mandatory  @assert.target;
