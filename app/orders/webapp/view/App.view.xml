@@ -1,0 +1,11 @@
+<mvc:View controllerName="apcinema.orders.controller.App"
+    displayBlock="true"
+    height="100%"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f"
+    xmlns="sap.m">
+    <!-- App gives the page its full height, so no custom CSS is needed -->
+    <App id="app">
+        <f:FlexibleColumnLayout id="fcl" layout="{appView>/layout}" backgroundDesign="Translucent"/>
+    </App>
+</mvc:View>

@@ -1,0 +1,113 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form">
+    <Dialog id="newOrderDialog" title="{i18n>newOrder}"
+        contentWidth="50rem" contentHeight="36rem" verticalScrolling="false"
+        afterClose=".onNewOrderClosed">
+        <content>
+            <Wizard id="newOrderWizard" height="100%" finishButtonText="{i18n>placeOrder}" complete=".onPlaceOrder">
+
+                <WizardStep id="stepCustomer" title="{i18n>stepCustomer}" icon="sap-icon://customer"
+                    validated="{= !!${newOrder>/customerId} }">
+                    <Label text="{i18n>colCustomer}" labelFor="newOrderCustomer" required="true"/>
+                    <ComboBox id="newOrderCustomer" width="100%" placeholder="{i18n>chooseCustomer}"
+                        selectedKey="{newOrder>/customerId}" selectionChange=".onCustomerChange"
+                        items="{ path: '/Customers', sorter: { path: 'firstName' } }">
+                        <core:Item key="{ID}" text="{firstName} {lastName}"/>
+                    </ComboBox>
+                </WizardStep>
+
+                <WizardStep id="stepScreening" title="{i18n>stepScreening}" icon="sap-icon://video"
+                    validated="{= !!${newOrder>/screeningId} }">
+                    <Label text="{i18n>movie}" labelFor="newOrderMovie" required="true"/>
+                    <ComboBox id="newOrderMovie" width="100%" placeholder="{i18n>chooseMovie}"
+                        selectedKey="{newOrder>/movieId}" selectionChange=".onMovieChange"
+                        items="{ path: '/Movies', sorter: { path: 'title' } }">
+                        <core:Item key="{ID}" text="{title}"/>
+                    </ComboBox>
+                    <Table id="newOrderScreenings" mode="SingleSelectLeft" selectionChange=".onScreeningSelect"
+                        visible="{= !!${newOrder>/movieId} }" noDataText="{i18n>noScreenings}"
+                        items="{ path: '/Screenings', sorter: { path: 'startAt' } }">
+                        <columns>
+                            <Column><Text text="{i18n>hall}"/></Column>
+                            <Column><Text text="{i18n>startAt}"/></Column>
+                            <Column hAlign="End"><Text text="{i18n>freeSeats}"/></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{hall/name}"/>
+                                    <Text text="{ path: 'startAt', type: 'sap.ui.model.odata.type.DateTimeOffset', formatOptions: { pattern: 'dd/MM/yyyy HH:mm' }, constraints: { V4: true } }"/>
+                                    <ObjectNumber number="{seats/freeSeats}"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </WizardStep>
+
+                <WizardStep id="stepItems" title="{i18n>stepItems}" icon="sap-icon://cart"
+                    validated="{= ${newOrder>/selectedItems}.length > 0 }">
+                    <ObjectStatus title="{i18n>freeSeats}" text="{newOrder>/freeSeats}"/>
+                    <Table id="newOrderItems"
+                        items="{ path: 'newOrder>/items', sorter: { path: 'group', descending: true, group: true } }">
+                        <columns>
+                            <Column><Text text="{i18n>colItem}"/></Column>
+                            <Column hAlign="End"><Text text="{i18n>colUnitPrice}"/></Column>
+                            <Column width="9rem"><Text text="{i18n>colQuantity}"/></Column>
+                            <Column hAlign="End"><Text text="{i18n>colSubtotal}"/></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{newOrder>name}"/>
+                                    <ObjectNumber emphasized="false" unit="{newOrder>currency}"
+                                        number="{ path: 'newOrder>price', type: 'sap.ui.model.type.Float', formatOptions: { decimals: 2 } }"/>
+                                    <StepInput value="{newOrder>quantity}" min="0" max="500" change=".onQuantityChange"/>
+                                    <ObjectNumber unit="{newOrder>currency}"
+                                        number="{ path: 'newOrder>subtotal', type: 'sap.ui.model.type.Float', formatOptions: { decimals: 2 } }"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </WizardStep>
+
+                <WizardStep id="stepOverview" title="{i18n>stepOverview}" icon="sap-icon://accept">
+                    <form:SimpleForm layout="ResponsiveGridLayout" editable="false">
+                        <Label text="{i18n>colCustomer}"/>
+                        <Text text="{newOrder>/customerName}"/>
+                        <Label text="{i18n>movie}"/>
+                        <Text text="{newOrder>/movieTitle}"/>
+                        <Label text="{i18n>hall}"/>
+                        <Text text="{newOrder>/hallName}"/>
+                        <Label text="{i18n>startAt}"/>
+                        <Text text="{ path: 'newOrder>/startAt', type: 'sap.ui.model.type.DateTime', formatOptions: { pattern: 'dd/MM/yyyy HH:mm' } }"/>
+                        <Label text="{i18n>colTotal}"/>
+                        <ObjectNumber unit="{newOrder>/selectedItems/0/currency}"
+                            number="{ path: 'newOrder>/total', type: 'sap.ui.model.type.Float', formatOptions: { decimals: 2 } }"/>
+                    </form:SimpleForm>
+                    <Table id="newOrderOverview" items="{newOrder>/selectedItems}">
+                        <columns>
+                            <Column><Text text="{i18n>colItem}"/></Column>
+                            <Column hAlign="End"><Text text="{i18n>colQuantity}"/></Column>
+                            <Column hAlign="End"><Text text="{i18n>colSubtotal}"/></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{newOrder>name}"/>
+                                    <Text text="{newOrder>quantity}"/>
+                                    <ObjectNumber unit="{newOrder>currency}"
+                                        number="{ path: 'newOrder>subtotal', type: 'sap.ui.model.type.Float', formatOptions: { decimals: 2 } }"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </WizardStep>
+            </Wizard>
+        </content>
+        <endButton>
+            <Button text="{i18n>cancel}" press=".onCancelNewOrder"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

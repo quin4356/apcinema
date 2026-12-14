@@ -98,6 +98,7 @@ entity OrderItems : cuid {
     product    : Association to Products    @assert.target;
     quantity   : Integer @mandatory  @assert.range: [1, 500];
     unitPrice  : Decimal(9, 2) @readonly;
+    subtotal   : Decimal(9, 2) = quantity * unitPrice;
 }
 
 
