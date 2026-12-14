@@ -33,6 +33,24 @@
                 <Label text="{i18n>colTotal}"/>
                 <ObjectNumber number="{total}" unit="{currency_code}"/>
             </form:SimpleForm>
+            <Table id="itemTable" headerText="{i18n>items}" items="{items}">
+                <columns>
+                    <Column><Text text="{i18n>colItem}"/></Column>
+                    <Column hAlign="End"><Text text="{i18n>colQuantity}"/></Column>
+                    <Column hAlign="End"><Text text="{i18n>colUnitPrice}"/></Column>
+                    <Column hAlign="End"><Text text="{i18n>colSubtotal}"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{= %{ticketType/name} || %{product/name} }"/>
+                            <Text text="{quantity}"/>
+                            <ObjectNumber number="{unitPrice}" unit="{order/currency_code}" emphasized="false"/>
+                            <ObjectNumber number="{subtotal}" unit="{order/currency_code}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
         </content>
     </Page>
 </mvc:View>
