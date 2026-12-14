@@ -1,0 +1,6 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <ObjectStatus text="{status/name}"
+        state="{= %{status/criticality} === 3 ? 'Success' : 'Warning' }"/>
+</core:FragmentDefinition>
