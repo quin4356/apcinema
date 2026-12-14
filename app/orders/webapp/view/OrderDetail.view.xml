@@ -1,6 +1,38 @@
 <mvc:View controllerName="apcinema.orders.controller.OrderDetail"
     xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
     xmlns="sap.m">
+    <!-- Everything on this page is relative to one order (bindElement in the controller) -->
     <Page id="orderDetailPage" title="{i18n>orderTitle}">
+        <headerContent>
+            <Button tooltip="{i18n>toggleFullScreen}" type="Transparent" press=".onToggleFullScreen"
+                icon="{= ${appView>/layout} === 'MidColumnFullScreen' ? 'sap-icon://exit-full-screen' : 'sap-icon://full-screen' }"/>
+            <Button tooltip="{i18n>close}" type="Transparent" icon="sap-icon://decline" press=".onClose"/>
+        </headerContent>
+        <content>
+            <form:SimpleForm id="orderForm" layout="ResponsiveGridLayout" editable="false"
+                columnsM="2" columnsL="2" columnsXL="2">
+                <core:Title text="{i18n>colCustomer}"/>
+                <Label text="{i18n>name}"/>
+                <Text text="{customer/firstName} {customer/lastName}"/>
+                <Label text="{i18n>email}"/>
+                <Text text="{customer/email}"/>
+                <core:Title text="{i18n>colScreening}"/>
+                <Label text="{i18n>movie}"/>
+                <Text text="{screening/movie/title}"/>
+                <Label text="{i18n>hall}"/>
+                <Text text="{screening/hall/name}"/>
+                <Label text="{i18n>startAt}"/>
+                <Text text="{ path: 'screening/startAt', type: 'sap.ui.model.odata.type.DateTimeOffset', formatOptions: { pattern: 'dd/MM/yyyy HH:mm' }, constraints: { V4: true } }"/>
+                <core:Title text="{i18n>orderTitle}"/>
+                <Label text="{i18n>colDate}"/>
+                <Text text="{ path: 'orderDate', type: 'sap.ui.model.odata.type.DateTimeOffset', formatOptions: { pattern: 'dd/MM/yyyy HH:mm' }, constraints: { V4: true } }"/>
+                <Label text="{i18n>colStatus}"/>
+                <core:Fragment fragmentName="apcinema.orders.view.fragment.OrderStatus" type="XML"/>
+                <Label text="{i18n>colTotal}"/>
+                <ObjectNumber number="{total}" unit="{currency_code}"/>
+            </form:SimpleForm>
+        </content>
     </Page>
 </mvc:View>
