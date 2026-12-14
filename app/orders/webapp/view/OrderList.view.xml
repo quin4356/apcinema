@@ -3,6 +3,9 @@
     xmlns:core="sap.ui.core"
     xmlns="sap.m">
     <Page id="orderListPage" title="{i18n>title}">
+        <headerContent>
+            <Button id="newOrderButton" text="{i18n>newOrder}" icon="sap-icon://add" type="Emphasized" press=".onNewOrder"/>
+        </headerContent>
         <content>
             <Table id="orderTable"
                 contextualWidth="Auto"
