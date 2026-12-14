@@ -1,0 +1,6 @@
+<mvc:View controllerName="apcinema.orders.controller.OrderDetail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="orderDetailPage" title="{i18n>orderTitle}">
+    </Page>
+</mvc:View>

@@ -47,8 +47,10 @@
     "dependencies": {
       "minUI5Version": "1.154.0",
       "libs": {
+        "sap.f": {},
         "sap.m": {},
-        "sap.ui.core": {}
+        "sap.ui.core": {},
+        "sap.ui.layout": {}
       }
     },
     "contentDensities": {
@@ -74,15 +76,12 @@
     },
     "routing": {
       "config": {
-        "routerClass": "sap.m.routing.Router",
-        "controlAggregation": "pages",
-        "controlId": "app",
-        "transition": "slide",
+        "routerClass": "sap.f.routing.Router",
+        "controlId": "fcl",
         "type": "View",
         "viewType": "XML",
         "path": "apcinema.orders.view",
-        "async": true,
-        "viewPath": "apcinema.orders.view"
+        "async": true
       },
       "routes": [
         {
@@ -91,12 +90,26 @@
           "target": [
             "TargetOrderList"
           ]
+        },
+        {
+          "name": "RouteOrderDetail",
+          "pattern": "orders/{orderId}",
+          "target": [
+            "TargetOrderList",
+            "TargetOrderDetail"
+          ]
         }
       ],
       "targets": {
         "TargetOrderList": {
           "id": "OrderList",
-          "name": "OrderList"
+          "name": "OrderList",
+          "controlAggregation": "beginColumnPages"
+        },
+        "TargetOrderDetail": {
+          "id": "OrderDetail",
+          "name": "OrderDetail",
+          "controlAggregation": "midColumnPages"
         }
       }
     },
