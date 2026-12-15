@@ -1,0 +1,32 @@
+<mvc:View controllerName="apcinema.planning.controller.Planning"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:unified="sap.ui.unified"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <!-- One row per hall, one appointment per screening -->
+        <PlanningCalendar
+            id="planningCalendar"
+            builtInViews="Day,Week"
+            startDate="{view>/startDate}"
+            appointmentSelect=".onAppointmentSelect"
+            rows="{ path: '/Halls', sorter: { path: 'name' } }">
+            <rows>
+                <PlanningCalendarRow
+                    title="{name}"
+                    text="{capacity} {i18n>seats}"
+                    icon="sap-icon://building"
+                    appointments="{ path: 'screenings', templateShareable: false }">
+                    <appointments>
+                        <unified:CalendarAppointment
+                            title="{movie/title}"
+                            text="{seats/soldTickets} / {seats/capacity}"
+                            icon="sap-icon://video"
+                            type="{= %{seats/freeSeats} &lt; 10 ? 'Type02' : 'Type06' }"
+                            startDate="{ path: 'startAt', targetType: 'any', formatter: '.toDate' }"
+                            endDate="{ path: 'endAt', targetType: 'any', formatter: '.toDate' }"/>
+                    </appointments>
+                </PlanningCalendarRow>
+            </rows>
+        </PlanningCalendar>
+    </Page>
+</mvc:View>
