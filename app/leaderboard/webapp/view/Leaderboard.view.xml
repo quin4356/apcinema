@@ -2,5 +2,33 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m">
     <Page id="page" title="{i18n>title}">
+        <!-- Rank, rating and occupancy are calculated in the CDS view MovieLeaderboard -->
+        <Table id="leaderboardTable"
+            class="sapUiResponsiveContentPadding"
+            items="{ path: '/MovieLeaderboard', sorter: { path: 'rank' } }">
+            <columns>
+                <Column width="5rem"><Text text="{i18n>colRank}"/></Column>
+                <Column><Text text="{i18n>colTitle}"/></Column>
+                <Column><Text text="{i18n>colRating}"/></Column>
+                <Column hAlign="End" minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colReviews}"/></Column>
+                <Column hAlign="End"><Text text="{i18n>colOccupancy}"/></Column>
+                <Column hAlign="End" minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colTickets}"/></Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <ObjectNumber number="{rank}" emphasized="true"/>
+                    <Text text="{title}"/>
+                    <HBox alignItems="Center">
+                        <!-- %{...} = raw value, needed to compare with 0 -->
+                        <RatingIndicator value="{avgRating}" displayOnly="true" iconSize="1rem"
+                            visible="{= %{avgRating} > 0 }" class="sapUiTinyMarginEnd"/>
+                        <Text text="{= %{avgRating} > 0 ? ${avgRating} : ${i18n>noReviews} }"/>
+                    </HBox>
+                    <Text text="{reviewCount}"/>
+                    <ObjectNumber number="{occupancy}" unit="%"/>
+                    <Text text="{soldTickets} / {totalSeats}"/>
+                </ColumnListItem>
+            </items>
+        </Table>
     </Page>
 </mvc:View>
