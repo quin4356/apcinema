@@ -7,14 +7,14 @@
     "@sap/cds-common-content": "^3.2.0"
   },
   "devDependencies": {
-    "@cap-js/sqlite": "^3",
-    "cds-plugin-ui5": "^0.17.0"
+    "@cap-js/sqlite": "^3"
   },
   "scripts": {
     "start": "cds-serve",
-    "watch-movies": "cds watch --open apcinema.movies/index.html?sap-ui-xx-viewCache=false --livereload false",
-    "watch-orders": "cds watch --open apcinema.orders/index.html?sap-ui-xx-viewCache=false --livereload false",
-    "watch-planning": "cds watch --open apcinema.planning/index.html?sap-ui-xx-viewCache=false --livereload false"
+    "watch-movies": "cds watch --open movies/webapp/index.html?sap-ui-xx-viewCache=false",
+    "watch-orders": "cds watch --open orders/webapp/index.html?sap-ui-xx-viewCache=false",
+    "watch-planning": "cds watch --open planning/webapp/index.html?sap-ui-xx-viewCache=false",
+    "watch-leaderboard": "cds watch --open leaderboard/webapp/index.html?sap-ui-xx-viewCache=false"
   },
   "private": true,
   "cds": {
