@@ -9,4 +9,7 @@ service PlanningService @(path: '/planning', requires: ['Manager', 'Cashier']) {
 
     @readonly entity Halls  as projection on db.Halls;
     @readonly entity Movies as projection on db.Movies;
+
+    @readonly @cds.redirection.target: false
+    entity ScreeningSeats as projection on db.ScreeningSeats;
 }

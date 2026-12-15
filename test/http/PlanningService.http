@@ -132,3 +132,20 @@ Authorization: Basic cashier:cashier
 ### Past: Manager deletes that past screening -> 409
 DELETE {{server}}/planning/Screenings(34201866-345f-420a-8087-48c745e468ec)
 Authorization: Basic {{username}}:{{password}}
+
+
+### Calendar data: halls with screenings, movie and sold tickets (200)
+# @name Calendar_GET
+GET {{server}}/planning/Halls?$expand=screenings($expand=movie($select=title),seats($select=soldTickets))&$orderby=name
+Authorization: Basic {{username}}:{{password}}
+
+
+### ScreeningSeats is read-only (405)
+# @name ScreeningSeats_POST
+POST {{server}}/planning/ScreeningSeats
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "soldTickets": 0
+}
