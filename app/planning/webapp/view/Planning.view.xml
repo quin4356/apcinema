@@ -8,6 +8,7 @@
             id="planningCalendar"
             builtInViews="Day,Week"
             startDate="{view>/startDate}"
+            appointmentSelect=".onAppointmentSelect"
             rows="{ path: '/Halls', sorter: { path: 'name' } }">
             <rows>
                 <PlanningCalendarRow

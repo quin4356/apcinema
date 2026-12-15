@@ -1,0 +1,17 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <!-- Details of the clicked screening; bound in Planning.controller.js -->
+    <Popover
+        id="screeningPopover"
+        title="{movie/title}"
+        placement="Auto">
+        <VBox class="sapUiSmallMargin">
+            <ObjectAttribute title="{i18n>hall}" text="{hall/name}"/>
+            <ObjectAttribute title="{i18n>start}" text="{startAt}"/>
+            <ObjectAttribute title="{i18n>end}" text="{endAt}"/>
+            <ObjectAttribute title="{i18n>soldTickets}" text="{seats/soldTickets}"/>
+            <ObjectAttribute title="{i18n>freeSeats}" text="{seats/freeSeats}"/>
+        </VBox>
+    </Popover>
+</core:FragmentDefinition>
