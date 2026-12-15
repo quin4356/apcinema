@@ -19,3 +19,20 @@ Open <http://localhost:4004> in your browser.
 | `app/` | SAPUI5 apps |
 | `db/`  | Domain model and seed data |
 | `srv/` | Services and handlers |
+| `test/http/` | HTTP tests per service (success and error cases) |
+
+## Apps
+
+| App | URL |
+|-----|-----|
+| Movie Management | <http://localhost:4004/movies/webapp/index.html> |
+| Order Management | <http://localhost:4004/orders/webapp/index.html> |
+| Screening Planning | <http://localhost:4004/planning/webapp/index.html> |
+| Box Office Leaderboard | <http://localhost:4004/leaderboard/webapp/index.html> |
+
+## Mocked users
+
+| User | Password | Role | Rights |
+|------|----------|------|--------|
+| `manager` | `manager` | Manager | Everything |
+| `cashier` | `cashier` | Cashier | Orders and reviews; no new movies or screenings (403) |
