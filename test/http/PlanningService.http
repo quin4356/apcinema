@@ -94,7 +94,7 @@ PATCH {{server}}/planning/Screenings(8db3fb25-f021-4112-a885-be2aa2de5451)
 Content-Type: application/json
 Authorization: Basic {{username}}:{{password}}
 
-{ "startAt": "18T21:00:00Z" }
+{ "startAt": "2027-03-18T21:00:00Z" }
 
 ### Delete screening with orders -> 409
 DELETE {{server}}/planning/Screenings(708528ba-c196-4113-8b35-7a3970ee69de)
@@ -106,14 +106,14 @@ POST {{server}}/planning/Screenings
 Content-Type: application/json
 Authorization: Basic cashier:cashier
 
-{ "movie_ID": "20197339-f09f-48b3-87c1-b51e882af815", "hall_ID": "a3b5a9ff-039e-4bbc-8eb3-d74672083bde", "startAt": "30T10:00:00Z" }
+{ "movie_ID": "20197339-f09f-48b3-87c1-b51e882af815", "hall_ID": "a3b5a9ff-039e-4bbc-8eb3-d74672083bde", "startAt": "2027-03-30T10:00:00Z" }
 
 ### Roles: Cashier moves a future screening -> 200
 PATCH {{server}}/planning/Screenings(fc62468a-f7f9-4c10-8892-8816630c1a8e)
 Content-Type: application/json
 Authorization: Basic cashier:cashier
 
-{ "startAt": "19T21:05:00Z" }
+{ "startAt": "2027-03-19T21:05:00Z" }
 
 ### Past: create a screening on 01/12 (setup, Manager) -> 201
 POST {{server}}/planning/Screenings
@@ -127,7 +127,7 @@ PATCH {{server}}/planning/Screenings(34201866-345f-420a-8087-48c745e468ec)
 Content-Type: application/json
 Authorization: Basic cashier:cashier
 
-{ "startAt": "28T18:00:00Z" }
+{ "startAt": "2027-03-28T18:00:00Z" }
 
 ### Past: Manager deletes that past screening -> 409
 DELETE {{server}}/planning/Screenings(34201866-345f-420a-8087-48c745e468ec)
