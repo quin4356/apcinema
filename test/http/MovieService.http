@@ -322,7 +322,7 @@ Authorization: Basic {{username}}:{{password}}
   "duration": 100,
   "ageRating_code": "12",
   "screenings": [
-    { "hall_ID": "b4218cad-8983-4bf4-877a-3b703f95f54a", "startAt": "2026-12-21T19:00:00Z" }
+    { "hall_ID": "b4218cad-8983-4bf4-877a-3b703f95f54a", "startAt": "2027-03-21T19:00:00Z" }
   ]
 }
 
@@ -335,7 +335,7 @@ Authorization: Basic {{username}}:{{password}}
 {
   "movie_ID": "20197339-f09f-48b3-87c1-b51e882af815",
   "hall_ID": "b4218cad-8983-4bf4-877a-3b703f95f54a",
-  "startAt": "2026-12-23T15:00:00Z"
+  "startAt": "2027-03-23T15:00:00Z"
 }
 
 
@@ -347,7 +347,7 @@ Authorization: Basic {{username}}:{{password}}
 {
   "movie_ID": "20197339-f09f-48b3-87c1-b51e882af815",
   "hall_ID": "a3b5a9ff-039e-4bbc-8eb3-d74672083bde",
-  "startAt": "2026-12-18T22:00:00Z"
+  "startAt": "2027-03-18T22:00:00Z"
 }
 
 ### Only 15 minutes after Starlight Run in Hall 1 (starts 23:00) -> 409
@@ -358,7 +358,7 @@ Authorization: Basic {{username}}:{{password}}
 {
   "movie_ID": "20197339-f09f-48b3-87c1-b51e882af815",
   "hall_ID": "a3b5a9ff-039e-4bbc-8eb3-d74672083bde",
-  "startAt": "2026-12-18T23:00:00Z"
+  "startAt": "2027-03-18T23:00:00Z"
 }
 
 ### Exactly 25 minutes after Starlight Run in Hall 1 (starts 23:10) -> 201
@@ -369,7 +369,7 @@ Authorization: Basic {{username}}:{{password}}
 {
   "movie_ID": "20197339-f09f-48b3-87c1-b51e882af815",
   "hall_ID": "a3b5a9ff-039e-4bbc-8eb3-d74672083bde",
-  "startAt": "2026-12-18T23:10:00Z"
+  "startAt": "2027-03-18T23:10:00Z"
 }
 
 ### Deep insert: two overlapping screenings in one request -> 409
@@ -384,8 +384,8 @@ Authorization: Basic {{username}}:{{password}}
   "duration": 100,
   "ageRating_code": "12",
   "screenings": [
-    { "hall_ID": "a3b5a9ff-039e-4bbc-8eb3-d74672083bde", "startAt": "2026-12-25T19:00:00Z" },
-    { "hall_ID": "a3b5a9ff-039e-4bbc-8eb3-d74672083bde", "startAt": "2026-12-25T20:00:00Z" }
+    { "hall_ID": "a3b5a9ff-039e-4bbc-8eb3-d74672083bde", "startAt": "2027-03-25T19:00:00Z" },
+    { "hall_ID": "a3b5a9ff-039e-4bbc-8eb3-d74672083bde", "startAt": "2027-03-25T20:00:00Z" }
   ]
 }
 
