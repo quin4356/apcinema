@@ -6,6 +6,7 @@
         <!-- One row per hall, one appointment per screening -->
         <PlanningCalendar
             id="planningCalendar"
+            legend="genreLegend"
             builtInViews="Hour,Day,Week"
             startDate="{view>/startDate}"
             appointmentSelect=".onAppointmentSelect"
@@ -20,13 +21,26 @@
                         <unified:CalendarAppointment
                             title="{movie/title}"
                             text="{seats/soldTickets} / {seats/capacity}"
-                            icon="sap-icon://video"
-                            type="{= %{seats/freeSeats} &lt; 10 ? 'Type02' : 'Type06' }"
+                            icon="{= %{seats/freeSeats} &lt; 10 ? 'sap-icon://alert' : 'sap-icon://video' }"
+                            type="{ path: 'movie/genre_code', formatter: '.toGenreType' }"
                             startDate="{ path: 'startAt', targetType: 'any', formatter: '.toDate' }"
                             endDate="{ path: 'endAt', targetType: 'any', formatter: '.toDate' }"/>
                     </appointments>
                 </PlanningCalendarRow>
             </rows>
         </PlanningCalendar>
+
+        <!-- One color per genre -->
+        <PlanningCalendarLegend
+            id="genreLegend"
+            standardItems=""
+            appointmentItemsHeader="{i18n>genres}"
+            appointmentItems="{ path: '/Genres', sorter: { path: 'name' } }">
+            <appointmentItems>
+                <unified:CalendarLegendItem
+                    text="{name}"
+                    type="{ path: 'code', formatter: '.toGenreType' }"/>
+            </appointmentItems>
+        </PlanningCalendarLegend>
     </Page>
 </mvc:View>
