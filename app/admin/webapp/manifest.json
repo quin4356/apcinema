@@ -1,0 +1,160 @@
+{
+  "_version": "1.90.0",
+  "sap.app": {
+    "id": "apcinema.admin",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.34.0",
+      "toolsId": "e655350f-1952-4952-ad31-798a91af5709"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/admin/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.154.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "apcinema.admin.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        { "pattern": ":?query:", "name": "GenresList", "target": "GenresList" },
+        { "pattern": "Genres({key}):?query:", "name": "GenresObjectPage", "target": "GenresObjectPage" },
+        { "pattern": "Languages({key}):?query:", "name": "LanguagesObjectPage", "target": "LanguagesObjectPage" },
+        { "pattern": "AgeRatings({key}):?query:", "name": "AgeRatingsObjectPage", "target": "AgeRatingsObjectPage" },
+        { "pattern": "TicketTypes({key}):?query:", "name": "TicketTypesObjectPage", "target": "TicketTypesObjectPage" }
+      ],
+      "targets": {
+        "GenresList": {
+          "type": "Component",
+          "id": "GenresList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Genres",
+              "variantManagement": "None",
+              "initialLoad": "Enabled",
+              "views": {
+                "paths": [
+                  { "key": "Genres", "contextPath": "/Genres", "annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#tab" },
+                  { "key": "Languages", "contextPath": "/Languages", "annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#tab" },
+                  { "key": "AgeRatings", "contextPath": "/AgeRatings", "annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#tab" },
+                  { "key": "TicketTypes", "contextPath": "/TicketTypes", "annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#tab" }
+                ]
+              },
+              "navigation": {
+                "Genres": { "detail": { "route": "GenresObjectPage" } },
+                "Languages": { "detail": { "route": "LanguagesObjectPage" } },
+                "AgeRatings": { "detail": { "route": "AgeRatingsObjectPage" } },
+                "TicketTypes": { "detail": { "route": "TicketTypesObjectPage" } }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": { "type": "ResponsiveTable" }
+                }
+              }
+            }
+          }
+        },
+        "GenresObjectPage": {
+          "type": "Component",
+          "id": "GenresObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": { "settings": { "editableHeaderContent": false, "contextPath": "/Genres" } }
+        },
+        "LanguagesObjectPage": {
+          "type": "Component",
+          "id": "LanguagesObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": { "settings": { "editableHeaderContent": false, "contextPath": "/Languages" } }
+        },
+        "AgeRatingsObjectPage": {
+          "type": "Component",
+          "id": "AgeRatingsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": { "settings": { "editableHeaderContent": false, "contextPath": "/AgeRatings" } }
+        },
+        "TicketTypesObjectPage": {
+          "type": "Component",
+          "id": "TicketTypesObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": { "settings": { "editableHeaderContent": false, "contextPath": "/TicketTypes" } }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true
+    }
+  }
+}

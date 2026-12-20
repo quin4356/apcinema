@@ -14,7 +14,8 @@
     "watch-movies": "cds watch --open movies/webapp/index.html?sap-ui-xx-viewCache=false",
     "watch-orders": "cds watch --open orders/webapp/index.html?sap-ui-xx-viewCache=false",
     "watch-planning": "cds watch --open planning/webapp/index.html?sap-ui-xx-viewCache=false",
-    "watch-leaderboard": "cds watch --open leaderboard/webapp/index.html?sap-ui-xx-viewCache=false"
+    "watch-leaderboard": "cds watch --open leaderboard/webapp/index.html?sap-ui-xx-viewCache=false",
+    "watch-admin": "cds watch --open admin/webapp/index.html?sap-ui-xx-viewCache=false"
   },
   "private": true,
   "cds": {
