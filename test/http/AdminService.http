@@ -1,0 +1,34 @@
+@server=http://localhost:4004
+@username=manager
+@password=manager
+
+
+### Manager reads the genres -> 200
+GET {{server}}/admin/Genres
+Authorization: Basic {{username}}:{{password}}
+
+### Cashier has no access -> 403
+GET {{server}}/admin/Genres
+Authorization: Basic cashier:cashier
+
+### Delete a genre that is in use -> 409
+DELETE {{server}}/admin/Genres(code='DRAMA',IsActiveEntity=true)
+Authorization: Basic {{username}}:{{password}}
+
+### Delete a genre without movies -> 204
+DELETE {{server}}/admin/Genres(code='THRILLER',IsActiveEntity=true)
+Authorization: Basic {{username}}:{{password}}
+
+### New genre with an existing code, step 1: draft -> 201
+POST {{server}}/admin/Genres
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{ "code": "DRAMA", "name": "Drama again" }
+
+### New genre with an existing code, step 2: save -> 409
+POST {{server}}/admin/Genres(code='DRAMA',IsActiveEntity=false)/AdminService.draftActivate
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}

@@ -7,6 +7,18 @@ sap.ui.define([
 ], (Controller, JSONModel, Filter, FilterOperator, Sorter) => {
     "use strict";
 
+    // Calendar color per genre code
+    const GENRE_TYPES = {
+        ACTION: "Type01",
+        ANIMATION: "Type10",
+        COMEDY: "Type03",
+        DOCUMENTARY: "Type04",
+        DRAMA: "Type05",
+        HORROR: "Type06",
+        SCIFI: "Type07",
+        THRILLER: "Type08"
+    };
+
     return Controller.extend("apcinema.planning.controller.Planning", {
 
         // The calendar starts at noon on the day of the next screening (today if there is none)
@@ -34,6 +46,11 @@ sap.ui.define([
         // OData returns a DateTime as text, the calendar needs a JavaScript Date
         toDate(sValue) {
             return sValue ? new Date(sValue) : null;
+        },
+
+        // Same color in the calendar and in the legend
+        toGenreType(sCode) {
+            return GENRE_TYPES[sCode] || "None";
         },
 
         // Click on a screening: show its details in a popover (fragment loaded once)

@@ -1,7 +1,10 @@
 using { apcinema as db } from '../db/schema';
 
 service OrderService @(path: '/orders') {
-    entity Orders     as projection on db.Orders;
+    entity Orders     as projection on db.Orders
+        actions {
+            action pay() returns Orders;
+        };
     entity OrderItems as projection on db.OrderItems;
 
     @readonly entity Customers   as projection on db.Customers;

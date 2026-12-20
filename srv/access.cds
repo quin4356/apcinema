@@ -4,11 +4,13 @@ using from './movie-service';
 using from './order-service';
 using from './planning-service';
 using from './leaderboard-service';
+using from './admin-service';
 
 annotate MovieService with @(requires: ['Manager', 'Cashier']);
 annotate OrderService with @(requires: ['Manager', 'Cashier']);
 annotate PlanningService with @(requires: ['Manager', 'Cashier']);
 annotate LeaderboardService with @(requires: ['Manager', 'Cashier']);
+annotate AdminService with @(requires: 'Manager');
 
 // Movies: only a Manager adds or changes them
 annotate MovieService.Movies with @(restrict: [

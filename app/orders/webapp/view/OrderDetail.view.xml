@@ -6,6 +6,8 @@
     <!-- Everything on this page is relative to one order (bindElement in the controller) -->
     <Page id="orderDetailPage" title="{i18n>orderTitle}">
         <headerContent>
+            <Button id="payButton" text="{i18n>pay}" type="Emphasized" press=".onPay"
+                visible="{= %{status_code} === 'DRAFT' }"/>
             <Button tooltip="{i18n>toggleFullScreen}" type="Transparent" press=".onToggleFullScreen"
                 icon="{= ${appView>/layout} === 'MidColumnFullScreen' ? 'sap-icon://exit-full-screen' : 'sap-icon://full-screen' }"/>
             <Button tooltip="{i18n>close}" type="Transparent" icon="sap-icon://decline" press=".onClose"/>

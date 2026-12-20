@@ -29,6 +29,11 @@
                             items="{ path: '/Languages', sorter: { path: 'name' } }">
                             <core:Item key="{code}" text="{name}"/>
                         </ComboBox>
+                        <ComboBox id="ageRatingFilter" width="12rem" showClearIcon="true"
+                            placeholder="{i18n>allAgeRatings}" selectionChange=".onFilter"
+                            items="{/AgeRatings}">
+                            <core:Item key="{code}" text="{name}"/>
+                        </ComboBox>
                         <ToolbarSpacer/>
                         <Label text="{i18n>sortBy}" labelFor="sortSelect"/>
                         <Select id="sortSelect" change=".onSort">
