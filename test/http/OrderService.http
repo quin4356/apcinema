@@ -342,3 +342,32 @@ Authorization: Basic {{username}}:{{password}}
 ### Roles: Cashier reads orders -> 200
 GET {{server}}/orders/Orders
 Authorization: Basic cashier:cashier
+
+### Remove all items from an order -> 405
+PATCH {{server}}/orders/Orders(21b98588-3537-42d5-b753-65d07b0e566b)
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{ "items": [] }
+
+### Change the quantity of an order item -> 405
+PATCH {{server}}/orders/OrderItems(57ede92b-b0c9-4cdb-9f71-56b683220f65)
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{ "quantity": 400 }
+
+### Add an item to an existing order -> 405
+POST {{server}}/orders/OrderItems
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "order_ID": "21b98588-3537-42d5-b753-65d07b0e566b",
+  "ticketType_code": "STUDENT",
+  "quantity": 400
+}
+
+### Cashier deletes an order -> 405
+DELETE {{server}}/orders/Orders(21b98588-3537-42d5-b753-65d07b0e566b)
+Authorization: Basic cashier:cashier

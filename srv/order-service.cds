@@ -11,4 +11,16 @@ service OrderService @(path: '/orders', requires: ['Manager', 'Cashier']) {
     @readonly entity TicketTypes as projection on db.TicketTypes;
     @readonly entity Products    as projection on db.Products;
     @readonly entity OrderStatus as projection on db.OrderStatus;
+
+    // Orders are created in one request and never changed or deleted afterwards
+    annotate OrderService.Orders with @(Capabilities: {
+        UpdateRestrictions: {Updatable: false},
+        DeleteRestrictions: {Deletable: false}
+    });
+
+    annotate OrderService.OrderItems with @(Capabilities: {
+        InsertRestrictions: {Insertable: false},
+        UpdateRestrictions: {Updatable: false},
+        DeleteRestrictions: {Deletable: false}
+    });
 }
