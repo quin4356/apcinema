@@ -23,6 +23,11 @@ export async function checkScreening (req) {
   if (s.startAt <= iso(Date.now())) return req.error(400, FUTURE)
   s.endAt = req.data.endAt = endAt(s.startAt, movie.duration)
   if (await overlapInDb(s)) return req.error(409, OVERLAP)
+  if (old?.hall_ID && s.hall_ID !== old.hall_ID) {
+    const { soldTickets } = await SELECT.one.from('apcinema.ScreeningSeats', s.ID).columns('soldTickets')
+    const hall = await SELECT.one.from('apcinema.Halls', s.hall_ID).columns('capacity')
+    if (hall && soldTickets > hall.capacity) return req.error(409, `${soldTickets} tickets are sold, but this hall has only ${hall.capacity} seats.`)
+  }
 }
 
 export async function checkScreeningDelete (req) {
