@@ -29,5 +29,15 @@ export class OrderService extends cds.ApplicationService { init() {
     if (tickets > seats.freeSeats) return req.error(409, `Only ${seats.freeSeats} seats left for this screening.`)
   })
 
+  // Pay an order: only Draft becomes Paid
+  this.on ('pay', Orders, async (req) => {
+    const { ID } = req.params[0]
+    const order = await SELECT.one.from(Orders, ID).columns('status_code')
+    if (!order) return req.reject(404, 'Unknown order.')
+    if (order.status_code !== 'DRAFT') return req.reject(409, 'This order is already paid.')
+    await UPDATE(Orders, ID).with({ status_code: 'PAID' })
+    return SELECT.one.from(Orders, ID)
+  })
+
   return super.init()
 }}
