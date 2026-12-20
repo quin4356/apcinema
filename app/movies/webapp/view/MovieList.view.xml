@@ -19,12 +19,12 @@
                     <OverflowToolbar id="movieToolbar">
                         <SearchField id="searchField" width="16rem"
                             placeholder="{i18n>searchPlaceholder}" liveChange=".onFilter"/>
-                        <ComboBox id="genreFilter" width="12rem"
+                        <ComboBox id="genreFilter" width="12rem" showClearIcon="true"
                             placeholder="{i18n>allGenres}" selectionChange=".onFilter"
                             items="{ path: '/Genres', sorter: { path: 'name' } }">
                             <core:Item key="{code}" text="{name}"/>
                         </ComboBox>
-                        <ComboBox id="languageFilter" width="12rem"
+                        <ComboBox id="languageFilter" width="12rem" showClearIcon="true"
                             placeholder="{i18n>allLanguages}" selectionChange=".onFilter"
                             items="{ path: '/Languages', sorter: { path: 'name' } }">
                             <core:Item key="{code}" text="{name}"/>
