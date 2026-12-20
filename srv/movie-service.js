@@ -63,5 +63,7 @@ export class MovieService extends cds.ApplicationService { init() {
 
   this.before ('DELETE', Screenings, checkScreeningDelete)
 
+  this.on ('me', (req) => ({ id: req.user.id, isManager: req.user.is('Manager') }))
+
   return super.init()
 }}

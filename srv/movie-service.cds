@@ -1,6 +1,14 @@
 using { apcinema as db } from '../db/schema';
 
 service MovieService @(path: '/movies') {
+
+    type UserInfo {
+        id        : String;
+        isManager : Boolean;
+    }
+
+    function me() returns UserInfo;
+
     entity Movies     as projection on db.Movies;
     entity Screenings as projection on db.Screenings;
     entity Reviews    as projection on db.Reviews;
