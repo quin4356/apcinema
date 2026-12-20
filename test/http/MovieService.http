@@ -451,3 +451,24 @@ Authorization: Basic alice:
 ### Average rating per movie, highest first (Starlight Run 4.50)
 GET {{server}}/movies/Movies?$select=title,avgRating&$orderby=avgRating desc
 Authorization: Basic {{username}}:{{password}}
+
+### Change the duration of a movie -> 400
+PATCH {{server}}/movies/Movies(123860aa-cd0d-4719-8752-b46f3ec43df8)
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{ "duration": 300 }
+
+### Remove all screenings via the movie -> 400
+PATCH {{server}}/movies/Movies(123860aa-cd0d-4719-8752-b46f3ec43df8)
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{ "screenings": [] }
+
+### Change the synopsis of a movie -> 200
+PATCH {{server}}/movies/Movies(123860aa-cd0d-4719-8752-b46f3ec43df8)
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{ "synopsis": "A pilot races across the galaxy to bring her crew home in time." }
