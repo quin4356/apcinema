@@ -8,11 +8,12 @@ sap.ui.define([
 
     return Controller.extend("apcinema.movies.controller.MovieList", {
 
-        // Search on title + genre and language filter, combined with AND
+        // Search on title + genre, language and age rating filter, combined with AND
         onFilter() {
             const sQuery = this.byId("searchField").getValue();
             const sGenre = this.byId("genreFilter").getSelectedKey();
             const sLanguage = this.byId("languageFilter").getSelectedKey();
+            const sAgeRating = this.byId("ageRatingFilter").getSelectedKey();
             const aFilters = [];
 
             if (sQuery) {
@@ -23,6 +24,9 @@ sap.ui.define([
             }
             if (sLanguage) {
                 aFilters.push(new Filter("language_code", FilterOperator.EQ, sLanguage));
+            }
+            if (sAgeRating) {
+                aFilters.push(new Filter("ageRating_code", FilterOperator.EQ, sAgeRating));
             }
             this.byId("movieTable").getBinding("items").filter(aFilters);
         },
