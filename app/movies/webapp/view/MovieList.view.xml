@@ -4,7 +4,8 @@
     xmlns="sap.m">
     <Page id="movieListPage" title="{i18n>title}">
         <headerContent>
-            <Button text="{i18n>newMovie}" icon="sap-icon://add" type="Emphasized" press=".onNewMovie"/>
+            <Button text="{i18n>newMovie}" icon="sap-icon://add" type="Emphasized" press=".onNewMovie"
+                visible="{user>/isManager}"/>
         </headerContent>
         <content>
             <Table id="movieTable"
