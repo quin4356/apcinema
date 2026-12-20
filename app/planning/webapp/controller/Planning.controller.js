@@ -1,14 +1,34 @@
 sap.ui.define([
     "sap/ui/core/mvc/Controller",
-    "sap/ui/model/json/JSONModel"
-], (Controller, JSONModel) => {
+    "sap/ui/model/json/JSONModel",
+    "sap/ui/model/Filter",
+    "sap/ui/model/FilterOperator",
+    "sap/ui/model/Sorter"
+], (Controller, JSONModel, Filter, FilterOperator, Sorter) => {
     "use strict";
 
     return Controller.extend("apcinema.planning.controller.Planning", {
 
-        // The calendar starts today; use the arrows to go to other days
+        // The calendar starts at noon on the day of the next screening (today if there is none)
         onInit() {
-            this.getView().setModel(new JSONModel({ startDate: new Date() }), "view");
+            const oViewModel = new JSONModel({ startDate: this._noon(new Date()) });
+            this.getView().setModel(oViewModel, "view");
+
+            this.getOwnerComponent().getModel()
+                .bindList("/Screenings", undefined, [new Sorter("startAt")],
+                    [new Filter("startAt", FilterOperator.GT, new Date().toISOString())])
+                .requestContexts(0, 1)
+                .then(([oNext]) => {
+                    if (oNext) {
+                        oViewModel.setProperty("/startDate", this._noon(oNext.getProperty("startAt")));
+                    }
+                });
+        },
+
+        _noon(vDate) {
+            const oDate = new Date(vDate);
+            oDate.setHours(12, 0, 0, 0);
+            return oDate;
         },
 
         // OData returns a DateTime as text, the calendar needs a JavaScript Date

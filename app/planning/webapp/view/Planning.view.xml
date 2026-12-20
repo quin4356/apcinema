@@ -6,7 +6,7 @@
         <!-- One row per hall, one appointment per screening -->
         <PlanningCalendar
             id="planningCalendar"
-            builtInViews="Day,Week"
+            builtInViews="Hour,Day,Week"
             startDate="{view>/startDate}"
             appointmentSelect=".onAppointmentSelect"
             rows="{ path: '/Halls', sorter: { path: 'name' } }">
