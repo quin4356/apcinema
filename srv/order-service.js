@@ -3,7 +3,7 @@ import cds from '@sap/cds'
 export class OrderService extends cds.ApplicationService { init() {
 
   const { Orders, TicketTypes, Products } = cds.entities('OrderService')
-  const { ScreeningSeats } = cds.entities('apcinema')
+  const { Screenings, ScreeningSeats } = cds.entities('apcinema')
 
   this.before ('CREATE', Orders, async (req) => {
     const { items } = req.data
@@ -24,8 +24,11 @@ export class OrderService extends cds.ApplicationService { init() {
     }
     req.data.total = Math.round(total * 100) / 100
 
-    const seats = await SELECT.one.from(ScreeningSeats, req.data.screening_ID ?? req.data.screening?.ID).columns('freeSeats')
-    if (!seats) return req.error(400, 'Unknown screening.')
+    const screeningID = req.data.screening_ID ?? req.data.screening?.ID
+    const screening = await SELECT.one.from(Screenings, screeningID).columns('startAt')
+    if (!screening) return req.error(400, 'Unknown screening.')
+    if (new Date(screening.startAt) <= new Date()) return req.error(409, 'This screening has already started.')
+    const seats = await SELECT.one.from(ScreeningSeats, screeningID).columns('freeSeats')
     if (tickets > seats.freeSeats) return req.error(409, `Only ${seats.freeSeats} seats left for this screening.`)
   })
 
