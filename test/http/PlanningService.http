@@ -9,43 +9,6 @@ GET {{server}}/planning/Screenings
 Authorization: Basic {{username}}:{{password}}
 
 
-### Screenings
-# @name Screenings_POST
-POST {{server}}/planning/Screenings
-Content-Type: application/json
-Authorization: Basic {{username}}:{{password}}
-
-{
-  "ID": "24359273-eb77-44f6-b705-926fbbed7193",
-  "hall": {
-    "ID": "22463672-efdd-4cb4-8564-c28bb0ad7a8d"
-  },
-  "startAt": "2005-11-29T00:00:00.000Z"
-}
-
-
-### Screenings
-# @name Screenings_PATCH
-PATCH {{server}}/planning/Screenings/24359273-eb77-44f6-b705-926fbbed7193
-Content-Type: application/json
-Authorization: Basic {{username}}:{{password}}
-
-{
-  "ID": "24359273-eb77-44f6-b705-926fbbed7193",
-  "hall": {
-    "ID": "22463672-efdd-4cb4-8564-c28bb0ad7a8d"
-  },
-  "startAt": "2005-11-29T00:00:00.000Z"
-}
-
-
-### Screenings
-# @name Screenings_DELETE
-DELETE {{server}}/planning/Screenings/24359273-eb77-44f6-b705-926fbbed7193
-Content-Type: application/json
-Authorization: Basic {{username}}:{{password}}
-
-
 ### Movies
 # @name Movies_GET
 GET {{server}}/planning/Movies
