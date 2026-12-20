@@ -46,6 +46,11 @@ export class MovieService extends cds.ApplicationService { init() {
     }
   })
 
+  this.before ('UPDATE', Movies, (req) => {
+    if (req.data.screenings || req.data.duration !== undefined)
+      return req.error(400, 'Duration and screenings cannot be changed via the movie.')
+  })
+
   this.before (['CREATE', 'UPDATE'], Screenings, checkScreening)
 
   this.before ('DELETE', Movies, async (req) => {
